@@ -37,6 +37,13 @@ when a custom domain is added. (robots.txt only takes effect at a domain root.)
 - Stored email is re-verified silently once per 24h; inactive → locked again; network error → stays unlocked.
 - `?mockpay=1` treats this browser as paid for testing (not persisted).
 
+## Rig the order button + panel
+- "🎯 Rig the order" sits next to Start race. Free users: opens the unlock modal. Paid: opens the
+  "Set finishing order" panel (tap racers in finishing order, ↑/↓ or drag to reorder, search box;
+  unplaced racers finish at random). Nothing outside the open panel shows the picks.
+- The button hides during the countdown/race and in full screen. Stealth (paid): Shift+S or a ~1s
+  long-press on the Quack Derby logo hides it completely; saved in localStorage `duck_stealth`.
+
 ## Undercurrent triggers (only work when unlocked)
 - Phone/tablet: long-press (~0.5s) a racer chip in the list, or a duck on the river (works in full screen).
 - Keyboard: with focus outside the text box, type the first letters of a name. Shift-click a chip also works.

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Duck Race Game Online – Free Duck Race Name Picker | Quack Derby</title>
-<meta name="description" content="Free online duck race game: paste up to 100 names, and each one becomes a rubber duck racing down the river. A fun, fair duck race name picker for classrooms, offices and parties.">
+<meta name="description" content="Free online duck race game: paste up to 100 names, and each one becomes a rubber duck racing down the river. A fun, fair duck race name picker for classrooms, offices and parties, or rig the race and secretly pick the winner.">
 <link rel="canonical" href="https://oferaltman11-spec.github.io/duck-race/">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -55,7 +55,7 @@
         { "@type": "Question", "name": "How many names can I add to the duck race?",
           "acceptedAnswer": { "@type": "Answer", "text": "Up to 100 names. You can pick up to 10 winners per race and remove the winners to race again." } },
         { "@type": "Question", "name": "Can I rig the duck race?",
-          "acceptedAnswer": { "@type": "Answer", "text": "With the optional paid Undercurrent mode you can secretly choose which duck wins (and 2nd and 3rd place). The race still looks natural and there is nothing on the screen that gives it away. It is meant for pranks and fun between friends." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, with the optional paid Undercurrent mode. Press Rig the order to choose the winner, or the full finishing order from 1st to last, and the race plays out naturally with nothing on screen that gives it away. It is meant for pranks and fun between friends." } },
         { "@type": "Question", "name": "Can I use the duck race in class or on a projector?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the full-screen button to show just the river, the leaderboard and the controls. It works on any laptop, tablet, phone or smart board with no download or sign-up." } },
         { "@type": "Question", "name": "Can I use it for a raffle or giveaway?",
@@ -105,11 +105,37 @@
   h1 .soft { color: var(--river); }
   .lede { color: var(--ink-soft); font-size: 0.98rem; margin-top: 0.3rem; max-width: 760px; }
   .lede .promo { font-weight: 600; color: var(--coral-deep); text-decoration: none; border-bottom: 1.5px dotted currentColor; white-space: nowrap; cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0; font-size: inherit; padding: 0; }
-  body.has-access .promo-wrap { display: none; }
+  body.has-access .promo-wrap, body.has-access .free-only { display: none !important; }
+
+  /* --- Rig the order button + panel --- */
+  .btn-rig { background: var(--ink); color: #fff; font-family: var(--display); font-weight: 800; box-shadow: 0 4px 0 #061c2b; padding: 11px 16px; font-size: 1rem; }
+  .btn-rig:hover { background: #17435f; }
+  .btn-rig .cnt { background: var(--sun); color: #3a2500; border-radius: 999px; font-size: 0.72rem; padding: 1px 7px; }
+  body.racing .btn-rig, body.stealth .btn-rig, .arena.fs .btn-rig, body.stealth .rig-hint { display: none !important; }
+  @media (max-width: 560px) { .btn-go { flex: 1 1 55%; } .btn-rig { flex: 1 1 35%; order: -1; padding: 12px 10px; font-size: 0.95rem; } }
+  .op-card { max-width: 460px; text-align: left; padding: 20px 18px 16px; display: flex; flex-direction: column; }
+  .op-card h3 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; }
+  .op-sub { color: var(--ink-soft); font-size: 0.86rem; margin: 2px 0 10px; }
+  .op-tools { display: flex; gap: 6px; margin-bottom: 8px; }
+  .op-tools input { flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 10px; font: 500 0.9rem var(--body); background: #fffdf7; color: var(--ink); }
+  .op-list { list-style: none; overflow: auto; flex: 1 1 auto; min-height: 120px; max-height: 52vh; display: grid; gap: 4px; padding: 2px; overscroll-behavior: contain; }
+  .op-list li button { width: 100%; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); background: #fffdf7; border-radius: 10px; padding: 7px 10px; font: 600 0.92rem var(--body); color: var(--ink); cursor: pointer; text-align: left; }
+  .op-list li button:hover { border-color: rgba(16,50,74,0.3); }
+  .op-list li.set button { border-color: var(--sun-deep); background: #fff6db; }
+  .op-list .pl { flex: none; min-width: 2.6em; text-align: center; font-size: 0.75rem; font-weight: 800; border-radius: 999px; padding: 2px 6px; background: #efe9da; color: var(--ink-soft); }
+  .op-list li.set .pl { background: var(--ink); color: #fff; }
+  .op-list i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  .op-list .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .op-list .mv { flex: none; display: inline-flex; gap: 2px; }
+  .op-list .mv span { width: 26px; height: 26px; border-radius: 7px; background: #fff; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+  .op-list li.dragging button { opacity: 0.5; }
+  .op-foot { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+  .op-foot .grow { flex: 1; font-size: 0.78rem; color: var(--ink-soft); }
+  .rig-steps { background: var(--paper); border-radius: 14px; padding: 0.9rem 1rem 0.5rem 2.3rem; box-shadow: 0 2px 10px rgba(16,50,74,0.06); }
   @media (max-width: 560px) { .lede { font-size: 0.88rem; } .lede .long { display: none; } }
 
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.1rem; align-items: start; }
-  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 
   /* --- Arena (stage + ticker + controls) --- */
   .arena { background: var(--paper); border-radius: calc(var(--radius) + 4px); box-shadow: var(--shadow); padding: 8px; display: flex; flex-direction: column; gap: 8px; }
@@ -128,15 +154,25 @@
   .board li span.pos { width: 1.1em; opacity: 0.7; font-variant-numeric: tabular-nums; }
   .board li span.nm { overflow: hidden; text-overflow: ellipsis; }
   .board[hidden] { display: none; }
+  .board-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .board-h button { pointer-events: auto; border: 0; background: rgba(255,255,255,0.16); color: #fff; font: 700 0.66rem var(--body); border-radius: 999px; padding: 2px 8px; cursor: pointer; white-space: nowrap; }
+  .board-h button:hover { background: rgba(255,255,255,0.28); }
+  .board.all { pointer-events: auto; min-width: 170px; max-height: calc(100% - 16px); display: flex; flex-direction: column; }
+  .board.all ol { display: block; flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+  .board.all li { padding: 1px 0; }
 
-  .results { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8,40,52,0.45); padding: 12px; }
+  .results { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; background: rgba(8,40,52,0.45); padding: 12px; }
   .results[hidden] { display: none; }
   .results-card { position: relative; background: var(--paper); border-radius: 18px; padding: 16px 18px 14px; width: min(420px, 100%); max-height: 100%; overflow: auto; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: pop 0.45s cubic-bezier(.2,1.4,.4,1); }
   @keyframes pop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .results-card .eyebrow { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
   .results-card .champ { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.1; margin: 2px 0 8px; word-break: break-word; }
-  .podium { list-style: none; display: grid; gap: 4px; margin: 0 auto 12px; text-align: left; max-width: 300px; }
-  .podium li { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 10px; background: #f6f1e3; font-weight: 600; font-size: 0.92rem; }
+  .full-lbl { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; margin-bottom: 4px; }
+  .podium { list-style: none; display: grid; gap: 3px; margin: 0 auto 12px; text-align: left; max-width: 300px; max-height: 210px; overflow: auto; overscroll-behavior: contain; padding-right: 2px; }
+  .podium li { display: flex; align-items: center; gap: 8px; padding: 3px 10px; border-radius: 10px; background: #faf7ef; font-weight: 500; font-size: 0.86rem; color: var(--ink-soft); }
+  .podium li.top { background: #f6f1e3; font-weight: 700; font-size: 0.92rem; color: var(--ink); padding: 5px 10px; }
+  .podium li.win { background: #fff1c9; box-shadow: inset 3px 0 0 var(--sun-deep); color: var(--ink); font-weight: 700; }
+  @media (max-width: 560px) { body.results-open .arena:not(.fs) .stage { height: 410px; } .podium { max-height: 150px; } .results-card { padding: 12px 14px 10px; } .results-card .champ { margin-bottom: 4px; } }
   .podium li .medal { width: 1.6em; text-align: center; flex: none; }
   .podium li i { width: 11px; height: 11px; border-radius: 50%; flex: none; }
   .podium li span.nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -145,7 +181,7 @@
 
   .ticker { display: flex; align-items: center; gap: 8px; background: #eef7f8; border-radius: 12px; padding: 7px 12px; min-height: 38px; font-weight: 600; color: var(--river-deep); font-size: 0.92rem; overflow: hidden; }
   .ticker .mic { flex: none; font-size: 1rem; }
-  .ticker #tickerText { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticker #tickerText { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ticker #tickerText.flash { animation: tick 0.35s ease; }
   @keyframes tick { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -284,7 +320,7 @@
 
   <div class="hero-head">
     <h1>Duck Race Game <span class="soft">· Online Duck Race Name Picker</span></h1>
-    <p class="lede">Paste up to 100 names, press Start, and let the rubber ducks decide. <span class="long">Fair, random and big-screen ready. </span><span class="promo-wrap">Want a rigged duck race? <button type="button" class="promo" id="promoBtn">Try Undercurrent</button></span></p>
+    <p class="lede">Paste up to 100 names, press Start, and let the rubber ducks decide. <span class="long">Big-screen ready. </span><span class="promo-wrap">Fair by default, or rig the duck race and secretly choose the finishing order with <button type="button" class="promo" id="promoBtn">Undercurrent</button>.</span></p>
   </div>
 
   <div class="layout">
@@ -297,7 +333,7 @@
             <span>Quack Derby</span>
           </div>
           <div class="board" id="board" hidden>
-            <h2>Leaders</h2>
+            <div class="board-h"><h2>Leaders</h2><button type="button" id="boardAll" aria-expanded="false" aria-controls="boardList">All ▾</button></div>
             <ol id="boardList"></ol>
           </div>
           <div class="results" id="results" hidden role="dialog" aria-labelledby="champName">
@@ -305,6 +341,7 @@
               <button class="res-close" id="resClose" type="button" aria-label="Close results">&times;</button>
               <div class="eyebrow" id="resEyebrow">Winner</div>
               <div class="champ" id="champName">–</div>
+              <div class="full-lbl" id="fullLbl">Results</div>
               <ol class="podium" id="podium"></ol>
               <div class="res-actions">
                 <button class="btn btn-coral btn-sm" id="againBtn" type="button">Race again</button>
@@ -316,6 +353,7 @@
         <div class="ticker" aria-live="polite"><span class="mic" aria-hidden="true">🎙️</span><span id="tickerText">The ducks are on the line. Press Start!</span></div>
         <div class="controls">
           <button class="btn btn-go" id="startBtn" type="button">Start race</button>
+          <button class="btn btn-rig" id="rigBtn" type="button" aria-haspopup="dialog">🎯 Rig the order</button>
           <div class="opt"><span class="opt-label">Length</span>
             <div class="seg" role="group" aria-label="Race length" id="lenSeg">
               <button type="button" data-len="short" aria-pressed="false">Short</button>
@@ -358,6 +396,15 @@
     <h2>The online duck race game for picking names</h2>
     <p>Quack Derby turns any list of names into a rubber duck race. Every name gets its own duck with a name tag, the ducks bob and splash their way down the river, the lead changes hands, and the first duck over the finish line wins. It is a fun, fair way to pick a name, and it's a lot more exciting to watch than a spreadsheet or a hat.</p>
 
+    <h3 id="rigging">How rigging works</h3>
+    <p>Want a rigged duck race for a prank? With <strong>Undercurrent</strong> you choose who wins, or the whole finishing order, before the race starts. The ducks then swim it out naturally: your pick might lead from the start or come from the back of the flock in the last few metres.</p>
+    <ol class="rig-steps">
+      <li><strong>Press 🎯 Rig the order</strong> next to Start race and tap the racers in the order you want them to finish: 1st, 2nd, 3rd and as far down as you like. Everyone you don’t place finishes in a random order.</li>
+      <li><strong>Close the panel.</strong> Your order is kept in secret: nothing on screen shows it, and the Rig button hides itself while the race runs and in full screen.</li>
+      <li><strong>Press Start.</strong> The race plays out with overtakes and close finishes, in exactly your order.</li>
+    </ol>
+    <p>There are also quick shortcuts (a long-press on a racer’s name, or typing the first letters on a keyboard) and a stealth switch that hides the Rig button completely. <a href="pricing/">See Undercurrent plans</a>.</p>
+
     <h3>How to run a duck race online</h3>
     <ol>
       <li>Type or paste your names into the Racers box, one per line. Lists separated by commas work too. You can enter up to 100 ducks.</li>
@@ -378,7 +425,7 @@
     <p>Yes. In a normal race every duck has exactly the same chance. The finishing order is drawn at random the moment the race starts, then the ducks swim it out with realistic surges, overtakes and the occasional photo finish. Nothing is stored on a server, and your list stays in your own browser.</p>
 
     <h3>Want a rigged duck race? Meet Undercurrent</h3>
-    <p>For pranks, Undercurrent lets you secretly choose which duck wins, and even who comes 2nd and 3rd. The race still looks completely natural: your duck might lead from the start or come from the back of the flock in the last few metres. There are no buttons, badges or switches on screen, so nobody watching can tell. <a href="pricing/">See Undercurrent plans</a>.</p>
+    <p>For pranks, Undercurrent lets you secretly choose which duck wins, or the full finishing order. The race still looks completely natural and nothing on screen gives your picks away, so nobody watching can tell. <a href="pricing/">See Undercurrent plans</a>.</p>
 
     <h2>Frequently asked questions</h2>
     <details>
@@ -395,7 +442,7 @@
     </details>
     <details>
       <summary>Can I rig the duck race?</summary>
-      <p>With the optional paid Undercurrent mode you can secretly choose which duck wins (and 2nd and 3rd place). The race still looks natural and nothing on screen gives it away. After you unlock it we show you the secret gesture for phones and the keyboard trick for laptops. It's $0.99 to try for 48 hours, then $2.99 USD every two weeks, or $9.99 USD once for lifetime access. <a href="pricing/">See plans</a>.</p>
+      <p>Yes, with the optional paid Undercurrent mode. Press <a href="#rigging">🎯 Rig the order</a> to choose the winner, or the full finishing order from 1st to last, and the race plays out naturally with nothing on screen that gives it away. It's $0.99 to try for 48 hours, then $2.99 USD every two weeks, or $9.99 USD once for lifetime access. <a href="pricing/">See plans</a>.</p>
     </details>
     <details>
       <summary>Can I use the duck race in class or on a projector?</summary>
@@ -423,18 +470,29 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastAction" hidden></button><button type="button" class="x" id="toastX" aria-label="Dismiss">&times;</button></div>
 
+<div class="modal" id="orderModal">
+  <div class="modal-card op-card" role="dialog" aria-modal="true" aria-labelledby="opTitle">
+    <button class="m-x" type="button" id="opClose" aria-label="Close">&times;</button>
+    <h3 id="opTitle">Set finishing order</h3>
+    <p class="op-sub">Tap racers in the order you want them to finish. Tap again to remove; use ↑ ↓ (or drag) to reorder. Anyone you don’t place finishes at random.</p>
+    <div class="op-tools"><input type="search" id="opFind" placeholder="Find a racer" aria-label="Find a racer"><button type="button" class="btn btn-ghost btn-sm" id="opClear">Clear</button></div>
+    <ol class="op-list" id="opList"></ol>
+    <div class="op-foot"><span class="grow" id="opCount">No places set: the race is random.</span><button type="button" class="btn btn-coral" id="opDone">Done</button></div>
+  </div>
+</div>
+
 <div class="modal" id="accessModal">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <button class="m-x" type="button" id="mClose" aria-label="Close">&times;</button>
     <div class="m-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#duckmark"/><ellipse cx="42.6" cy="20.6" rx="2" ry="2.3" fill="#10324a"/></svg></div>
     <div id="mLocked">
       <h3 id="mTitle">Unlock Undercurrent</h3>
-      <p class="m-sub">Secretly choose which duck wins. The race looks completely random to everyone watching.</p>
+      <p class="m-sub">Choose the winner, or the whole finishing order from 1st to last. The race looks completely random to everyone watching.</p>
       <ul class="m-perks">
-        <li>Pick the winner, plus 2nd and 3rd place if you like</li>
+        <li>Set 1st, 2nd, 3rd… as far down as you like; the rest stay random</li>
         <li>Natural races: comebacks, overtakes and close finishes</li>
-        <li>No buttons or badges on screen, nothing to spot</li>
-        <li>A secret gesture on phones, a keyboard trick on laptops</li>
+        <li>Nothing on screen gives your picks away</li>
+        <li>Secret shortcuts and a stealth switch that hides the Rig button</li>
       </ul>
       <a class="btn btn-coral m-cta" href="pricing/">See plans <span>from $0.99</span></a>
       <p class="m-note"><a href="#" id="mIntro">Try it for $0.99</a> · Lifetime available · Secure checkout by Stripe</p>
@@ -447,10 +505,12 @@
     </div>
     <div id="mUnlocked" hidden>
       <h3>Undercurrent is on</h3>
-      <p class="m-sub">It's invisible: the page looks exactly the same. Pick your ducks before the race starts (or during the 3-2-1).</p>
+      <p class="m-sub">Your picks are invisible: the page looks exactly the same. Set them before the race starts.</p>
       <div class="howto">
-        <p><strong>Phone or tablet:</strong> long-press a racer's name in the list (or long-press a duck on the river) for about half a second.</p>
-        <p><strong>Keyboard:</strong> click on an empty part of the page, then type the first letters of the name. Shift-click a name works too.</p>
+        <p><strong>Rig the order:</strong> press 🎯 Rig the order next to Start and tap racers in the order you want them to finish. It hides itself during the race and in full screen.</p>
+        <p><strong>Stealth:</strong> press Shift + S, or long-press the Quack Derby logo for a second, to hide the Rig button completely. Do it again to bring it back.</p>
+        <p><strong>Shortcuts on a phone:</strong> long-press a racer's name in the list (or long-press a duck on the river) for about half a second.</p>
+        <p><strong>Shortcuts on a keyboard:</strong> click on an empty part of the page, then type the first letters of the name. Shift-click a name works too.</p>
         <p>First pick wins, second pick comes 2nd, third comes 3rd. The little duck in the corner winks once for each pick. Picks reset after every race. Press Backspace (outside the name box) to clear them.</p>
       </div>
       <button class="btn btn-ghost m-cta" type="button" id="mGotIt">Got it</button>
@@ -535,6 +595,7 @@ let hasAccess = false;
 function refreshAccess() {
   hasAccess = isMockPay() || !!readAccess();
   document.body.classList.toggle('has-access', hasAccess);
+  if (typeof applyStealth === 'function') applyStealth();
 }
 refreshAccess();
 
@@ -551,6 +612,7 @@ $('mClose').onclick = closeAccessModal;
 $('mGotIt').onclick = closeAccessModal;
 $('accessModal').addEventListener('click', e => { if (e.target === $('accessModal')) closeAccessModal(); });
 $('promoBtn').onclick = openAccessModal;
+
 $('mIntro').onclick = (e) => { e.preventDefault(); openLink('intro'); };
 
 async function submitEmail(e) {
@@ -702,8 +764,9 @@ function syncRacers(fromInput = true) {
     if (!overLimitWarned) { toast('Up to 100 ducks per race. Only the first 100 names will race.'); overLimitWarned = true; }
     names = names.slice(0, MAX_DUCKS);
   } else overLimitWarned = false;
+  const oldNames = racers.map(r => r.name);
   racers = names.map((name, i) => ({ name, color: COLORS[i % COLORS.length] }));
-  picks = picks.filter(i => i < racers.length);
+  picks = picks.map(i => names.indexOf(oldNames[i])).filter(i => i >= 0);
   $('countLbl').textContent = racers.length + ' / ' + MAX_DUCKS + ' ducks';
   if (fromInput) lsSet('duck_names', $('names').value);
   renderChips();
@@ -879,7 +942,7 @@ function newDuck(i) {
   return { i, name: racers[i].name, color: racers[i].color, lane: 0, T: 999, a: 0, b1: 0, b2: 0, p1: 0, p2: 0, s1: 0, p: 0, bob: Math.random() * 6.28, bobSp: rand(2.2, 3.4), hop: 0, place: 0, prevRank: 0 };
 }
 function setupIdle() {
-  race.state = 'idle'; race.t = 0; race.cam = 0; race.flash = 0; confetti.length = 0; drops.length = 0;
+  race.state = 'idle'; race.t = 0; race.cam = 0; race.flash = 0; confetti.length = 0; drops.length = 0; race.panUntil = 0; race.pans = 0;
   const cfg = LEN[settings.len] || LEN.normal;
   race.T = cfg.T; race.Dfac = cfg.D;
   race.ducks = racers.map((r, i) => newDuck(i));
@@ -891,6 +954,7 @@ function setupIdle() {
   $('startBtn').textContent = 'Start race';
   setTicker(racers.length < 2 ? 'Add at least 2 names to start a duck race.' : 'The ducks are on the line. Press Start!');
   canvas.setAttribute('aria-label', racers.length + ' rubber ducks lined up at the start of the river race');
+  document.body.classList.remove('racing');
   drawFrame(performance.now());
 }
 function layoutDucks() {
@@ -907,15 +971,18 @@ function duckWaterY(d) { const top = G.riverTop + G.S * 0.72, bot = G.riverBot -
 
 function drawFinishTimes(n, T) {
   // N independent draws sorted: realistic spacing. Sometimes squeeze 1st/2nd for a photo finish.
+  // The whole field finishes within a band sized to the screen, so the pack stays close and
+  // back-markers are still on camera when the leader crosses (R * D is about half a screen).
   const z = Array.from({ length: n }, () => { let u = 0, v = 0; while (!u) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }).sort((a, b) => a - b);
-  const spread = 0.055;
-  const times = z.map(x => T * (1 + spread * (x - z[0])));
+  const zr = Math.max(1e-6, z[n - 1] - z[0]);
+  const R = Math.min(0.1, 0.5 / (race.Dfac || 5)) * (n <= 3 ? rand(0.5, 0.9) : rand(0.8, 1));
+  const times = z.map(x => T * (1 + R * (x - z[0]) / zr));
   if (n >= 2 && Math.random() < 0.32) {
     times[1] = times[0] + T * rand(0.003, 0.01);
     for (let i = 2; i < n; i++) times[i] = Math.max(times[i], times[i - 1] + T * 0.002);
   }
   if (n >= 3 && Math.random() < 0.2) times[2] = Math.max(times[1] + T * rand(0.004, 0.012), Math.min(times[2], times[1] + T * 0.02));
-  for (let i = 3; i < n; i++) times[i] = Math.max(times[i], times[i - 1] + T * 0.001);
+  for (let i = 3; i < n; i++) times[i] = Math.max(times[i], times[i - 1] + T * 0.0003);
   return times;
 }
 function startRace() {
@@ -925,6 +992,7 @@ function startRace() {
   if (race.state === 'done') setupIdle();
   race.state = 'countdown'; race.countdown = 0; race.cdStep = -1;
   $('startBtn').disabled = true; $('startBtn').textContent = 'Racing…';
+  document.body.classList.add('racing'); closeOrderPanel();
   $('results').hidden = true;
   setTicker('Ready… steady…');
   lastFrame = performance.now();
@@ -941,7 +1009,8 @@ function goRace() {
   race.order.forEach((di, place) => {
     const d = race.ducks[di];
     d.T = times[place]; d.place = place + 1;
-    d.a = rand(-0.1, 0.1); d.b1 = rand(-0.03, 0.03); d.b2 = rand(-0.012, 0.012);
+    const sw = Math.min(1, 3.4 / (race.Dfac || 5));   // swim-style amplitude: tighter on long courses
+    d.a = rand(-0.1, 0.1) * sw; d.b1 = rand(-0.03, 0.03) * sw; d.b2 = rand(-0.012, 0.012) * sw;
     d.p1 = rand(0, 6.283); d.p2 = rand(0, 6.283);
     const c1 = d.a + d.b1 * Math.sin(2 * Math.PI + d.p1) + d.b2 * Math.sin(2.5 * 2 * Math.PI + d.p2);
     d.s1 = (1 - Math.PI * c1) / d.T;
@@ -953,8 +1022,9 @@ function goRace() {
   race.endT = race.ducks[race.order[race.k - 1]].T + 1.4;
   race.t = 0; race.state = 'racing'; race.lastLeader = -1; race.nextComment = 2.2; race.said = {}; race.flashed = false; race.lastSwap = 0;
   race.ducks.forEach(d => { d.p = 0; d.prevRank = 0; });
-  race.finishers = []; lastBoard = '';
+  race.finishers = []; lastBoard = ''; race.pans = 0; race.panUntil = 0; race.nextPan = race.T * rand(0.28, 0.36);
   $('board').hidden = false;
+  if (!boardAll) $('boardAll').textContent = 'All ' + n + ' \u25BE';
   setTicker('And they\u2019re off!');
   Sfx.crowdStart();
 }
@@ -1108,7 +1178,8 @@ function drawFrame(now) {
   const showAll = race.ducks.length <= 16;
   let labelSet = null;
   if (!showAll) {
-    const ranked = race.state === 'idle' ? [] : race.ducks.slice().sort((a, b) => b.p - a.p).slice(0, 6);
+    const sorted = race.state === 'idle' ? [] : race.ducks.slice().sort((a, b) => b.p - a.p);
+    const ranked = race.state === 'racing' && race.t < race.panUntil ? sorted.slice(-6) : sorted.slice(0, 6);
     labelSet = new Set(ranked.map(d => d.i));
   }
   for (const d of sortedByLane) {
@@ -1229,10 +1300,21 @@ function loop(now) {
       const tt = teff(race.t);
       for (const d of race.ducks) d.p = progressOf(d, tt);
       // camera follows the leader, then holds at the finish line
-      let maxP = 0; for (const d of race.ducks) if (d.p > maxP) maxP = d.p;
-      const leadX = race.startX + maxP * race.D;
-      const target = clamp(leadX - W * 0.62, 0, race.finishX - W * 0.76);
-      race.cam += (target - race.cam) * Math.min(1, dtReal * 5);
+      let maxP = 0, minP = Infinity; for (const d of race.ducks) { if (d.p > maxP) maxP = d.p; if (d.p < minP) minP = d.p; }
+      const leadX = race.startX + maxP * race.D, lastX = race.startX + minP * race.D;
+      let want = leadX - W * 0.62;
+      // slide back to fit the stragglers, as long as the leader stays on screen
+      if (lastX - G.S * 1.3 < want) want = Math.max(lastX - G.S * 1.3, leadX - W * 0.93);
+      // now and then the camera drifts back through the pack so every duck gets screen time
+      if (race.t > race.nextPan && race.pans < 2 && maxP < 0.8 && leadX - lastX > W * 0.75) {
+        race.pans++; race.panUntil = race.t + 2.2; race.nextPan = race.t + race.T * 0.3;
+        const back = race.ducks.slice().sort((a, b) => a.p - b.p);
+        setTicker(pickOne([`Back in the pack: ${back[0].name}, ${back[1].name} and ${back[2] ? back[2].name : 'friends'} still paddling hard!`, `Let\u2019s check on the back of the flock: ${back[0].name} isn\u2019t giving up!`]));
+        race.nextComment = race.t + 2.4;
+      }
+      if (race.t < race.panUntil) want = Math.min(want, lastX - G.S * 1.3);
+      const target = clamp(want, 0, race.finishX - W * 0.76);
+      race.cam += (target - race.cam) * Math.min(1, dtReal * (race.t < race.panUntil + 0.6 ? 2.2 : 5));
       // finishers
       for (const d of race.ducks) {
         if (tt >= d.T && race.finishers.indexOf(d) < 0) {
@@ -1285,17 +1367,26 @@ if (io) io.observe(stage);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
 
 let lastBoard = '';
+let boardAll = false;
 function paintBoard(full) {
-  const n = W < 520 ? 3 : 5;
+  const n = boardAll ? full.length : (W < 520 ? 3 : 5);
   const top = full.slice(0, n);
-  const sig = top.map(d => d.i).join(',');
+  const sig = boardAll + ':' + top.map(d => d.i).join(',');
   if (sig === lastBoard) return;
   lastBoard = sig;
   $('boardList').innerHTML = top.map((d, r) => `<li><span class="pos">${r + 1}</span><i style="background:${d.color}"></i><span class="nm">${escapeHtml(d.name)}</span></li>`).join('');
 }
+$('boardAll').onclick = () => {
+  boardAll = !boardAll; lastBoard = '';
+  $('board').classList.toggle('all', boardAll);
+  $('boardAll').setAttribute('aria-expanded', boardAll ? 'true' : 'false');
+  $('boardAll').textContent = boardAll ? 'Top only \u25B4' : 'All ' + race.ducks.length + ' \u25BE';
+  boardTick = 0;
+};
 const raceLog = [];
 function finishRace() {
   race.state = 'done';
+  document.body.classList.remove('racing');
   Sfx.crowdStop();
   const winners = race.order.slice(0, race.k).map(i => race.ducks[i]);
   const w = winners[0];
@@ -1304,8 +1395,10 @@ function finishRace() {
   $('resEyebrow').textContent = winners.length > 1 ? `Top ${winners.length}` : 'Winner';
   $('champName').textContent = '🏆 ' + w.name;
   const medals = ['🥇', '🥈', '🥉'];
-  const list = winners.length > 1 ? winners : race.order.slice(0, Math.min(3, race.ducks.length)).map(i => race.ducks[i]);
-  $('podium').innerHTML = list.map((d, r) => `<li><span class="medal">${medals[r] || ordinal(r + 1)}</span><i style="background:${d.color}"></i><span class="nm">${escapeHtml(d.name)}</span></li>`).join('');
+  const list = race.order.map(i => race.ducks[i]);
+  $('fullLbl').textContent = list.length > 3 ? `Full results · ${list.length} ducks` : 'Results';
+  $('podium').innerHTML = list.map((d, r) => `<li class="${r < 3 ? 'top' : ''}${r < race.k ? ' win' : ''}"><span class="medal">${medals[r] || ordinal(r + 1)}</span><i style="background:${d.color}"></i><span class="nm">${escapeHtml(d.name)}</span></li>`).join('');
+  $('podium').scrollTop = 0;
   $('results').hidden = false; $('board').hidden = true;
   $('startBtn').disabled = false; $('startBtn').textContent = 'Race again';
   canvas.setAttribute('aria-label', `Race finished. ${w.name} won.`);
@@ -1332,6 +1425,9 @@ $('againBtn').onclick = raceAgain;
 $('removeBtn').onclick = removeWinners;
 $('resClose').onclick = () => { $('results').hidden = true; };
 
+// mobile: give the results card more room while it is open
+new MutationObserver(() => document.body.classList.toggle('results-open', !$('results').hidden)).observe($('results'), { attributes: true, attributeFilter: ['hidden'] });
+
 // ================= UNDERCURRENT (secret picks) =================
 // No visible state anywhere. Confirmation = the corner duck winks (it also winks at random) + a tiny vibration.
 let lastSecretInput = 0;
@@ -1352,6 +1448,80 @@ function secretPick(i) {
   wink(1);
 }
 function clearPicks() { lastSecretInput = Date.now(); if (hasAccess && picks.length) { picks = []; wink(2); } }
+
+// ---------- "Rig the order" button + finishing-order panel ----------
+// Free: opens the unlock modal. Paid: a panel to set 1st, 2nd, 3rd... (rest random).
+// Nothing outside the open panel ever shows the picks. The button hides itself while
+// racing, in full screen, and in stealth (Shift+S or long-press the logo).
+function openOrderPanel() {
+  if (!hasAccess) { openAccessModal(); return; }
+  if (!canPick() || race.state === 'countdown') return;
+  if (race.state === 'done') $('results').hidden = true;
+  $('opFind').value = '';
+  paintOrder();
+  $('orderModal').classList.add('open');
+  setTimeout(() => $('opDone').focus(), 60);
+}
+function closeOrderPanel() { $('orderModal').classList.remove('open'); $('opList').innerHTML = ''; }
+function paintOrder() {
+  picks = picks.filter((v, i, a) => v < racers.length && a.indexOf(v) === i);
+  const q = $('opFind').value.trim().toLowerCase();
+  const order = picks.concat(racers.map((r, i) => i).filter(i => picks.indexOf(i) < 0));
+  $('opList').innerHTML = order.filter(i => !q || racers[i].name.toLowerCase().includes(q)).map(i => {
+    const r = racers[i], at = picks.indexOf(i);
+    return `<li data-i="${i}" class="${at >= 0 ? 'set' : ''}" ${at >= 0 ? 'draggable="true"' : ''}><button type="button" aria-label="${escapeHtml(r.name)}: ${at >= 0 ? ordinal(at + 1) + ' place, tap to remove' : 'random, tap to place next'}"><span class="pl">${at >= 0 ? ordinal(at + 1) : '–'}</span><i style="background:${r.color}"></i><span class="nm">${escapeHtml(r.name)}</span>${at >= 0 ? `<span class="mv"><span data-mv="-1" aria-label="Move up" role="button">↑</span><span data-mv="1" aria-label="Move down" role="button">↓</span></span>` : ''}</button></li>`;
+  }).join('');
+  $('opCount').textContent = picks.length ? `${picks.length} place${picks.length > 1 ? 's' : ''} set${picks.length < racers.length ? ', the rest random' : ''}.` : 'No places set: the race is random.';
+}
+$('opList').addEventListener('click', e => {
+  const li = e.target.closest('li'); if (!li) return;
+  const i = +li.dataset.i, at = picks.indexOf(i);
+  const mv = e.target.closest('[data-mv]');
+  if (mv && at >= 0) {
+    const to = at + +mv.dataset.mv;
+    if (to >= 0 && to < picks.length) { picks.splice(at, 1); picks.splice(to, 0, i); }
+  } else if (at >= 0) picks.splice(at, 1); else picks.push(i);
+  lastSecretInput = Date.now();
+  const st = $('opList').scrollTop; paintOrder(); $('opList').scrollTop = st;
+});
+// drag to reorder placed racers (desktop / pointer)
+let dragI = -1;
+$('opList').addEventListener('dragstart', e => { const li = e.target.closest('li.set'); if (!li) return; dragI = +li.dataset.i; li.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', String(dragI)); } catch (x) {} });
+$('opList').addEventListener('dragover', e => { if (dragI >= 0) e.preventDefault(); });
+$('opList').addEventListener('drop', e => {
+  e.preventDefault();
+  const li = e.target.closest('li'); if (!li || dragI < 0) return;
+  const from = picks.indexOf(dragI), tgt = +li.dataset.i;
+  let to = picks.indexOf(tgt); if (to < 0) to = picks.length - 1;
+  if (from >= 0 && tgt !== dragI) { picks.splice(from, 1); picks.splice(to, 0, dragI); }
+  dragI = -1; paintOrder();
+});
+$('opList').addEventListener('dragend', () => { dragI = -1; paintOrder(); });
+$('opFind').addEventListener('input', paintOrder);
+$('opClear').onclick = () => { picks = []; paintOrder(); };
+$('opDone').onclick = closeOrderPanel;
+$('opClose').onclick = closeOrderPanel;
+$('orderModal').addEventListener('click', e => { if (e.target === $('orderModal')) closeOrderPanel(); });
+$('rigBtn').onclick = openOrderPanel;
+
+var stealth = lsGet('duck_stealth') === '1';
+function applyStealth() { document.body.classList.toggle('stealth', hasAccess && stealth); }
+function toggleStealth() {
+  if (!hasAccess) { openAccessModal(); return; }
+  stealth = !stealth; lsSet('duck_stealth', stealth ? '1' : '0'); applyStealth();
+  wink(stealth ? 2 : 1);
+  toast(stealth ? 'Stealth on: the Rig button is hidden. Shift + S or long-press the logo to bring it back.' : 'Stealth off: the Rig button is back.', { ms: 3500 });
+}
+applyStealth();
+// long-press the logo toggles stealth (a normal tap still goes home)
+(function () {
+  const brand = document.querySelector('.brand'); let t = null, fired = false;
+  brand.addEventListener('pointerdown', () => { fired = false; clearTimeout(t); t = setTimeout(() => { fired = true; if (hasAccess) toggleStealth(); }, 900); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => brand.addEventListener(ev, () => clearTimeout(t)));
+  brand.addEventListener('click', e => { if (fired) { e.preventDefault(); fired = false; } });
+  brand.addEventListener('contextmenu', e => { if (hasAccess) e.preventDefault(); });
+  brand.style.webkitTouchCallout = 'none';
+})();
 // decoy: the corner duck winks now and then on its own
 (function decoyWink() {
   setTimeout(() => { if (Date.now() - lastSecretInput > 4000 && !document.hidden) wink(1); decoyWink(); }, rand(7000, 16000));
@@ -1385,7 +1555,8 @@ function findDuck(i) {
   Sfx.quack(rand(0.9, 1.2), 0.22);
   kick();
 }
-bindLongPress($('chips'), e => { const c = e.target.closest('.chip'); return c ? +c.dataset.i : -1; }, i => findDuck(i));
+const tapRacer = i => findDuck(i);
+bindLongPress($('chips'), e => { const c = e.target.closest('.chip'); return c ? +c.dataset.i : -1; }, tapRacer);
 // canvas: tap a duck = quack; long-press a duck (before the race) = secret pick
 function duckAt(e) {
   const r = canvas.getBoundingClientRect();
@@ -1399,16 +1570,17 @@ function duckAt(e) {
   }
   return bd < 0.9 ? best : -1;
 }
-bindLongPress(canvas, duckAt, i => findDuck(i));
+bindLongPress(canvas, duckAt, tapRacer);
 
 // keyboard: type the first letters of a name (outside text fields); Backspace clears
 let typeBuf = '', typeTimer = null;
 window.addEventListener('keydown', e => {
   const tag = (e.target && e.target.tagName) || '';
   const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
-  if (e.key === 'Escape') { if ($('accessModal').classList.contains('open')) closeAccessModal(); else if (!$('results').hidden) $('results').hidden = true; return; }
+  if (e.key === 'Escape') { if ($('orderModal').classList.contains('open')) closeOrderPanel(); else if ($('accessModal').classList.contains('open')) closeAccessModal(); else if (!$('results').hidden) $('results').hidden = true; return; }
   if (inField || e.ctrlKey || e.metaKey || e.altKey) return;
-  if ($('accessModal').classList.contains('open')) return;
+  if ($('accessModal').classList.contains('open') || $('orderModal').classList.contains('open')) return;
+  if (e.shiftKey && (e.key === 'S' || e.key === 's')) { if (hasAccess) { e.preventDefault(); toggleStealth(); } return; }
   if (e.shiftKey && (e.key === 'F' || e.key === 'f')) { e.preventDefault(); toggleFs(); return; }
   if (e.shiftKey && (e.key === 'M' || e.key === 'm')) { e.preventDefault(); $('muteBtn').click(); return; }
   if (e.key === 'Backspace') { if (hasAccess) { e.preventDefault(); clearPicks(); } return; }
@@ -1464,7 +1636,7 @@ if ('ResizeObserver' in window) new ResizeObserver(() => resize()).observe(stage
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { labelCacheClear(); if (race.state !== 'racing') drawFrame(performance.now()); });
 initAccess();
 // test hook (harmless): lets QA inspect state
-window.__duck = { race };
+window.__duck = { race, get picks() { return picks; } };
 </script>
 </body>
 </html>
