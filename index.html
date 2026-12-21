@@ -1,1 +1,1470 @@
-<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>Coming soon</title><p>Coming soon.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Duck Race Game Online – Free Duck Race Name Picker | Quack Derby</title>
+<meta name="description" content="Free online duck race game: paste up to 100 names, and each one becomes a rubber duck racing down the river. A fun, fair duck race name picker for classrooms, offices and parties.">
+<link rel="canonical" href="https://oferaltman11-spec.github.io/duck-race/">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0f6f86">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quack Derby">
+<meta property="og:url" content="https://oferaltman11-spec.github.io/duck-race/">
+<meta property="og:title" content="Duck Race Game – Online Duck Race Name Picker">
+<meta property="og:description" content="Paste your names, watch the rubber ducks race, and find out who wins. Free, fair and made for the big screen.">
+<meta property="og:image" content="https://oferaltman11-spec.github.io/duck-race/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Duck Race Game – Online Duck Race Name Picker">
+<meta name="twitter:description" content="Paste your names, watch the rubber ducks race, and find out who wins.">
+<meta name="twitter:image" content="https://oferaltman11-spec.github.io/duck-race/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Quack Derby",
+      "alternateName": "Quack Derby Duck Race",
+      "url": "https://oferaltman11-spec.github.io/duck-race/"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Quack Derby – Online Duck Race Game",
+      "url": "https://oferaltman11-spec.github.io/duck-race/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any (runs in your web browser)",
+      "description": "An online duck race name picker. Each name becomes a rubber duck that races down a river; the first duck across the finish line wins. Optional Undercurrent mode lets you secretly choose the winner for pranks.",
+      "offers": [
+        { "@type": "Offer", "name": "Duck race (free)", "price": "0", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Undercurrent 48-hour intro", "price": "0.99", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Undercurrent 2 weeks", "price": "2.99", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Undercurrent Lifetime", "price": "9.99", "priceCurrency": "USD" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How does the online duck race work?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Type or paste your names, one per line. Each name becomes a rubber duck. Press Start and the ducks race down the river with lead changes, splashes and live commentary. The first duck across the finish line wins." } },
+        { "@type": "Question", "name": "Is the duck race random and fair?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. In the normal free race every duck has exactly the same chance of winning. The result is drawn with your browser's random number generator when the race starts." } },
+        { "@type": "Question", "name": "How many names can I add to the duck race?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Up to 100 names. You can pick up to 10 winners per race and remove the winners to race again." } },
+        { "@type": "Question", "name": "Can I rig the duck race?",
+          "acceptedAnswer": { "@type": "Answer", "text": "With the optional paid Undercurrent mode you can secretly choose which duck wins (and 2nd and 3rd place). The race still looks natural and there is nothing on the screen that gives it away. It is meant for pranks and fun between friends." } },
+        { "@type": "Question", "name": "Can I use the duck race in class or on a projector?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the full-screen button to show just the river, the leaderboard and the controls. It works on any laptop, tablet, phone or smart board with no download or sign-up." } },
+        { "@type": "Question", "name": "Can I use it for a raffle or giveaway?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For pranks and fun between friends. Don't use it to decide real giveaways, raffles, bets or anything people have put money into." } },
+        { "@type": "Question", "name": "Do I need to sign up?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The duck race is free with no account. Your names are saved only in your own browser." } }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #10324a; --ink-soft: #3b5a70; --cream: #fff8ea; --paper: #ffffff;
+    --sun: #ffc52e; --sun-deep: #f0a500; --coral: #ff6b4a; --coral-deep: #e2482a;
+    --river: #0f6f86; --river-deep: #0a4f63; --river-light: #2fb3c7; --line: rgba(16,50,74,0.12);
+    --radius: 16px; --shadow: 0 10px 30px rgba(16,50,74,0.10);
+    --display: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+    --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--body); background: var(--cream); color: var(--ink); line-height: 1.5; min-height: 100vh; }
+  a { color: var(--river); }
+  button { font-family: inherit; }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; border-radius: 6px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 1rem; }
+  header.top { display: flex; align-items: center; gap: 10px; padding: 0.7rem 0; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; }
+  .brand svg { width: 36px; height: 36px; flex: none; }
+  .brand b { color: var(--coral); font-weight: 800; }
+  .top-nav { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .top-nav a.navlink { font-weight: 600; font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; padding: 8px 10px; border-radius: 10px; }
+  .top-nav a.navlink:hover { background: rgba(16,50,74,0.06); color: var(--ink); }
+  .icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.05rem; }
+  .icon-btn:hover { border-color: rgba(16,50,74,0.3); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  @media (max-width: 560px) { .top-nav a.navlink.hide-sm { display: none; } .brand { font-size: 1.15rem; } .brand svg { width: 30px; height: 30px; } }
+
+  .hero-head { margin: 0.2rem 0 0.8rem; }
+  h1 { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(1.45rem, 4.2vw, 2.4rem); line-height: 1.08; }
+  h1 .soft { color: var(--river); }
+  .lede { color: var(--ink-soft); font-size: 0.98rem; margin-top: 0.3rem; max-width: 760px; }
+  .lede .promo { font-weight: 600; color: var(--coral-deep); text-decoration: none; border-bottom: 1.5px dotted currentColor; white-space: nowrap; cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0; font-size: inherit; padding: 0; }
+  body.has-access .promo-wrap { display: none; }
+  @media (max-width: 560px) { .lede { font-size: 0.88rem; } .lede .long { display: none; } }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.1rem; align-items: start; }
+  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+  /* --- Arena (stage + ticker + controls) --- */
+  .arena { background: var(--paper); border-radius: calc(var(--radius) + 4px); box-shadow: var(--shadow); padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .stage { position: relative; width: 100%; height: clamp(270px, 46vw, 470px); border-radius: var(--radius); overflow: hidden; background: var(--river); touch-action: manipulation; }
+  @media (max-width: 560px) { .stage { height: 290px; } }
+  .stage canvas { display: block; width: 100%; height: 100%; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .badge { position: absolute; left: 10px; bottom: 8px; display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.88); padding: 4px 10px 4px 5px; border-radius: 999px; font-family: var(--display); font-weight: 800; font-size: 0.8rem; color: var(--ink); pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+  .badge svg { width: 22px; height: 22px; }
+  .duck-eye { transform-box: fill-box; transform-origin: center; transition: transform 0.09s ease; }
+  .winking .duck-eye { transform: scaleY(0.12); }
+  .board { position: absolute; right: 8px; top: 8px; background: rgba(9,48,62,0.78); color: #fff; border-radius: 12px; padding: 6px 10px 7px; min-width: 128px; max-width: 46%; font-size: 0.78rem; pointer-events: none; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .board h2 { font-family: var(--display); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; font-weight: 700; margin-bottom: 2px; }
+  .board ol { list-style: none; display: grid; gap: 1px; }
+  .board li { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .board li i { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; box-shadow: 0 0 0 1.5px rgba(255,255,255,0.6); }
+  .board li span.pos { width: 1.1em; opacity: 0.7; font-variant-numeric: tabular-nums; }
+  .board li span.nm { overflow: hidden; text-overflow: ellipsis; }
+  .board[hidden] { display: none; }
+
+  .results { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8,40,52,0.45); padding: 12px; }
+  .results[hidden] { display: none; }
+  .results-card { position: relative; background: var(--paper); border-radius: 18px; padding: 16px 18px 14px; width: min(420px, 100%); max-height: 100%; overflow: auto; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: pop 0.45s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes pop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .results-card .eyebrow { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+  .results-card .champ { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.1; margin: 2px 0 8px; word-break: break-word; }
+  .podium { list-style: none; display: grid; gap: 4px; margin: 0 auto 12px; text-align: left; max-width: 300px; }
+  .podium li { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 10px; background: #f6f1e3; font-weight: 600; font-size: 0.92rem; }
+  .podium li .medal { width: 1.6em; text-align: center; flex: none; }
+  .podium li i { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+  .podium li span.nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .res-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .res-close { position: absolute; right: 8px; top: 6px; border: 0; background: none; font-size: 1.4rem; line-height: 1; color: var(--ink-soft); cursor: pointer; padding: 4px 8px; }
+
+  .ticker { display: flex; align-items: center; gap: 8px; background: #eef7f8; border-radius: 12px; padding: 7px 12px; min-height: 38px; font-weight: 600; color: var(--river-deep); font-size: 0.92rem; overflow: hidden; }
+  .ticker .mic { flex: none; font-size: 1rem; }
+  .ticker #tickerText { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticker #tickerText.flash { animation: tick 0.35s ease; }
+  @keyframes tick { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; font-weight: 700; border-radius: 12px; padding: 10px 16px; font-size: 0.95rem; text-decoration: none; transition: transform 0.1s, filter 0.15s; }
+  .btn:active { transform: translateY(1px) scale(0.99); }
+  .btn-go { background: linear-gradient(180deg, #ffd24f, var(--sun-deep)); color: #3a2500; font-family: var(--display); font-size: 1.15rem; padding: 12px 26px; box-shadow: 0 4px 0 #c98400, 0 8px 18px rgba(240,165,0,0.3); min-width: 170px; }
+  .btn-go:hover { filter: brightness(1.04); }
+  .btn-go:disabled { filter: grayscale(0.5); opacity: 0.7; cursor: default; }
+  .btn-coral { background: var(--coral); color: #fff; }
+  .btn-coral:hover { background: var(--coral-deep); }
+  .btn-ghost { background: #f1ece0; color: var(--ink); }
+  .btn-ghost:hover { background: #e8e1d1; }
+  .btn-sm { padding: 7px 11px; font-size: 0.84rem; border-radius: 10px; }
+  .opt { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 600; color: var(--ink-soft); }
+  .seg { display: inline-flex; background: #f1ece0; border-radius: 10px; padding: 3px; }
+  .seg button { border: 0; background: none; padding: 6px 10px; border-radius: 8px; font-weight: 600; font-size: 0.82rem; color: var(--ink-soft); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+  .stepper { display: inline-flex; align-items: center; background: #f1ece0; border-radius: 10px; padding: 3px; }
+  .stepper button { width: 30px; height: 30px; border: 0; background: var(--paper); border-radius: 8px; font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--ink); }
+  .stepper output { min-width: 2em; text-align: center; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) {
+    .controls { gap: 8px; }
+    .btn-go { flex: 1 1 100%; order: -1; }
+    .opt-label { display: none; }
+  }
+
+  /* full screen (real or pseudo for iPhone) */
+  .arena.fs { position: fixed; inset: 0; z-index: 900; border-radius: 0; padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); background: #0a3d4c; }
+  .arena.fs .stage { flex: 1; height: auto; }
+  .arena.fs .ticker { background: rgba(255,255,255,0.1); color: #fff; font-size: 1.05rem; }
+  .arena.fs .opt { color: rgba(255,255,255,0.8); }
+  .arena.fs .board { font-size: 0.95rem; min-width: 180px; }
+  body.fs-on { overflow: hidden; }
+
+  /* --- Side panel --- */
+  .panel { background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; }
+  .panel + .panel { margin-top: 1rem; }
+  .panel h2 { font-family: var(--display); font-size: 1.05rem; font-weight: 800; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .panel h2 small { font-family: var(--body); font-weight: 600; font-size: 0.78rem; color: var(--ink-soft); }
+  .panel textarea { width: 100%; height: 150px; margin-top: 8px; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; font: 500 0.95rem/1.45 var(--body); color: var(--ink); background: #fffdf7; resize: vertical; }
+  .panel textarea:focus { outline: none; border-color: var(--river-light); box-shadow: 0 0 0 3px rgba(47,179,199,0.2); }
+  .tools { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .hint { font-size: 0.78rem; color: var(--ink-soft); margin-top: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; max-height: 210px; overflow: auto; padding: 2px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; border: 1.5px solid var(--line); background: #fffdf7; border-radius: 999px; padding: 3px 9px 3px 5px; font-size: 0.8rem; font-weight: 600; color: var(--ink); cursor: pointer; max-width: 100%; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+  .chip:hover { border-color: rgba(16,50,74,0.3); }
+  .chip i { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.15); }
+  .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 140px; }
+  .history { list-style: none; display: grid; gap: 6px; margin-top: 8px; font-size: 0.86rem; }
+  .history li { background: #f8f4ea; border-radius: 10px; padding: 6px 10px; }
+  .history li b { font-weight: 700; }
+  .history .empty { color: var(--ink-soft); background: none; padding: 0; }
+
+  /* --- Content --- */
+  .content { max-width: 780px; margin: 3rem auto 0; font-size: 1rem; }
+  .content h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 3.4vw, 1.9rem); letter-spacing: -0.02em; margin: 2rem 0 0.6rem; line-height: 1.15; }
+  .content h3 { font-family: var(--display); font-weight: 700; font-size: 1.15rem; margin: 1.4rem 0 0.4rem; }
+  .content p, .content li { color: #2b4a5f; margin-bottom: 0.6rem; }
+  .content ol, .content ul { padding-left: 1.3rem; }
+  .content details { background: var(--paper); border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 0.6rem; box-shadow: 0 2px 10px rgba(16,50,74,0.06); }
+  .content summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+  .content details p { margin: 0.5rem 0 0; }
+  .note { background: #fff1d6; border-radius: 12px; padding: 0.8rem 1rem; font-weight: 600; color: #6a4300; }
+  footer { margin: 3rem 0 0; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--ink-soft); display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  footer a { color: var(--ink-soft); }
+
+  /* --- Toast & modal --- */
+  .toast { position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 140%); background: var(--ink); color: #fff; padding: 12px 14px 12px 16px; border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,0.3); max-width: min(520px, calc(100vw - 24px)); width: max-content; display: flex; gap: 12px; align-items: center; z-index: 3000; transition: transform 0.35s cubic-bezier(.2,1.2,.4,1); font-size: 0.92rem; }
+  .toast.show { transform: translate(-50%, 0); }
+  .toast button { border: 0; background: var(--sun); color: #3a2500; font-weight: 700; border-radius: 9px; padding: 6px 10px; cursor: pointer; flex: none; }
+  .toast .x { background: none; color: #fff; opacity: 0.7; font-size: 1.2rem; padding: 0 4px; }
+  .modal { position: fixed; inset: 0; background: rgba(8,30,42,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 2500; }
+  .modal.open { display: flex; }
+  .modal-card { position: relative; background: var(--paper); border-radius: 22px; width: 100%; max-width: 410px; padding: 26px 24px 18px; text-align: center; box-shadow: 0 30px 70px rgba(0,0,0,0.35); max-height: calc(100vh - 32px); overflow: auto; }
+  .modal-card .m-x { position: absolute; right: 10px; top: 8px; border: 0; background: none; font-size: 1.6rem; color: var(--ink-soft); cursor: pointer; padding: 4px 8px; line-height: 1; }
+  .m-icon { width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; background: linear-gradient(180deg, #dff4f7, #bfe7ee); display: flex; align-items: center; justify-content: center; }
+  .m-icon svg { width: 44px; height: 44px; }
+  .modal-card h3 { font-family: var(--display); font-weight: 800; font-size: 1.55rem; letter-spacing: -0.02em; }
+  .m-sub { color: var(--ink-soft); font-size: 0.92rem; margin: 4px auto 12px; max-width: 320px; }
+  .m-perks { list-style: none; text-align: left; display: grid; gap: 7px; margin: 0 auto 16px; max-width: 320px; font-size: 0.88rem; }
+  .m-perks li { padding-left: 1.6rem; position: relative; }
+  .m-perks li::before { content: ""; position: absolute; left: 2px; top: 0.3em; width: 12px; height: 12px; border-radius: 50%; background: var(--river-light); box-shadow: inset 0 0 0 3px #dff4f7; }
+  .m-cta { display: flex; width: 100%; justify-content: center; font-size: 1.02rem; padding: 13px 18px; }
+  .m-cta span { font-weight: 500; opacity: 0.85; font-size: 0.85rem; }
+  .m-note { font-size: 0.76rem; color: var(--ink-soft); margin-top: 7px; }
+  .m-note a { color: var(--ink-soft); }
+  .m-div { display: flex; align-items: center; gap: 10px; margin: 18px 0 8px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); font-weight: 700; }
+  .m-div::before, .m-div::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .m-form { display: flex; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .m-form:focus-within { border-color: var(--river-light); }
+  .m-form input { flex: 1; min-width: 0; border: 0; padding: 11px 12px; font: 500 0.95rem var(--body); color: var(--ink); outline: none; background: #fffdf7; }
+  .m-form button { border: 0; background: var(--river); color: #fff; font-weight: 700; padding: 0 16px; cursor: pointer; }
+  .m-form button:disabled { opacity: 0.6; cursor: default; }
+  .m-err { min-height: 1.2em; font-size: 0.8rem; color: var(--coral-deep); text-align: left; margin-top: 6px; }
+  .m-err button { border: 0; background: none; color: var(--river); font-weight: 700; text-decoration: underline; cursor: pointer; font-size: inherit; }
+  .m-foot { font-size: 0.78rem; color: var(--ink-soft); display: flex; gap: 8px; justify-content: center; margin-top: 6px; }
+  .m-foot a { color: var(--ink-soft); }
+  .howto { text-align: left; font-size: 0.9rem; display: grid; gap: 8px; margin: 10px 0 14px; }
+  .howto p { background: #f4fafb; border-radius: 10px; padding: 8px 10px; }
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="duckmark" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="31" fill="#0f6f86"/>
+      <path d="M6 44c6-3 10 3 16 0s10 3 16 0 10 3 16 0 6 1 6 1v6a28 28 0 0 1-54 0z" fill="#2fb3c7"/>
+      <path d="M13 34c-2-6 1-10 4-9 3 1 4 4 9 4h6c-1-3-2-5-2-8a10 10 0 0 1 19-4c1 2 1 4 0 6l6 1c1 1 0 3-1 3l-6 1c2 2 3 5 3 8 0 6-6 9-14 9H24c-6 0-10-4-11-11z" fill="#ffc52e" stroke="#10324a" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M50 24l7 1c1 1 0 3-1 3l-7 1z" fill="#ff7a3d"/>
+      <path d="M22 35c4 4 10 4 14 0" fill="none" stroke="#f0a500" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Quack Derby home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" class="mark"><use href="#duckmark"/><ellipse class="duck-eye" cx="42.6" cy="20.6" rx="2" ry="2.3" fill="#10324a"/></svg>
+      <span>Quack<b>Derby</b></span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a class="navlink hide-sm" href="#how">How it works</a>
+      <a class="navlink" href="pricing/">Plans</a>
+      <button class="icon-btn" id="muteBtn" type="button" aria-label="Mute sound" title="Sound on/off (Shift + M)"></button>
+      <button class="icon-btn" id="fsBtn" type="button" aria-label="Full screen" title="Full screen (Shift + F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="hero-head">
+    <h1>Duck Race Game <span class="soft">· Online Duck Race Name Picker</span></h1>
+    <p class="lede">Paste up to 100 names, press Start, and let the rubber ducks decide. <span class="long">Fair, random and big-screen ready. </span><span class="promo-wrap">Want a rigged duck race? <button type="button" class="promo" id="promoBtn">Try Undercurrent</button></span></p>
+  </div>
+
+  <div class="layout">
+    <section aria-label="Duck race">
+      <div class="arena" id="arena">
+        <div class="stage" id="stage">
+          <canvas id="river" role="img" aria-label="Rubber ducks lined up at the start of the river race"></canvas>
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="mark"><use href="#duckmark"/><ellipse class="duck-eye" cx="42.6" cy="20.6" rx="2" ry="2.3" fill="#10324a"/></svg>
+            <span>Quack Derby</span>
+          </div>
+          <div class="board" id="board" hidden>
+            <h2>Leaders</h2>
+            <ol id="boardList"></ol>
+          </div>
+          <div class="results" id="results" hidden role="dialog" aria-labelledby="champName">
+            <div class="results-card">
+              <button class="res-close" id="resClose" type="button" aria-label="Close results">&times;</button>
+              <div class="eyebrow" id="resEyebrow">Winner</div>
+              <div class="champ" id="champName">–</div>
+              <ol class="podium" id="podium"></ol>
+              <div class="res-actions">
+                <button class="btn btn-coral btn-sm" id="againBtn" type="button">Race again</button>
+                <button class="btn btn-ghost btn-sm" id="removeBtn" type="button">Remove winner &amp; race again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ticker" aria-live="polite"><span class="mic" aria-hidden="true">🎙️</span><span id="tickerText">The ducks are on the line. Press Start!</span></div>
+        <div class="controls">
+          <button class="btn btn-go" id="startBtn" type="button">Start race</button>
+          <div class="opt"><span class="opt-label">Length</span>
+            <div class="seg" role="group" aria-label="Race length" id="lenSeg">
+              <button type="button" data-len="short" aria-pressed="false">Short</button>
+              <button type="button" data-len="normal" aria-pressed="true">Normal</button>
+              <button type="button" data-len="long" aria-pressed="false">Long</button>
+            </div>
+          </div>
+          <div class="opt"><span class="opt-label">Winners</span>
+            <div class="stepper" role="group" aria-label="Number of winners">
+              <button type="button" id="winMinus" aria-label="Fewer winners">−</button>
+              <output id="winOut" aria-live="polite">1</output>
+              <button type="button" id="winPlus" aria-label="More winners">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <h2><label for="names">Racers</label> <small id="countLbl">0 / 100 ducks</small></h2>
+        <textarea id="names" spellcheck="false" autocomplete="off" placeholder="One name per line (or separated by commas)"></textarea>
+        <div class="tools">
+          <button class="btn btn-ghost btn-sm" type="button" id="shuffleBtn">Shuffle</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sortBtn">A–Z</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="numBtn" title="Replace the list with numbers 1–20">Numbers</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="clearBtn">Clear</button>
+        </div>
+        <p class="hint">Tap a racer to find their duck.</p>
+        <div class="chips" id="chips" aria-label="Racers"></div>
+      </div>
+      <div class="panel">
+        <h2>Race results</h2>
+        <ol class="history" id="history"><li class="empty">No races yet.</li></ol>
+      </div>
+    </aside>
+  </div>
+
+  <article class="content" id="how">
+    <h2>The online duck race game for picking names</h2>
+    <p>Quack Derby turns any list of names into a rubber duck race. Every name gets its own duck with a name tag, the ducks bob and splash their way down the river, the lead changes hands, and the first duck over the finish line wins. It is a fun, fair way to pick a name, and it's a lot more exciting to watch than a spreadsheet or a hat.</p>
+
+    <h3>How to run a duck race online</h3>
+    <ol>
+      <li>Type or paste your names into the Racers box, one per line. Lists separated by commas work too. You can enter up to 100 ducks.</li>
+      <li>Choose a race length (short races are about 12 seconds; long ones build suspense for about half a minute) and how many winners you need.</li>
+      <li>Press <strong>Start race</strong>. Watch the leaderboard and the commentary as the ducks paddle for the line.</li>
+      <li>When the race is over, race again with the same ducks, or remove the winner and race again to pick a 2nd, 3rd or 10th name.</li>
+    </ol>
+
+    <h3>Ideas for your duck race</h3>
+    <ul>
+      <li><strong>Classrooms:</strong> pick who presents first, who gets the class job this week, or which group goes next. Put it on the projector in full screen and let the class cheer for their duck.</li>
+      <li><strong>Offices and team meetings:</strong> choose who runs the stand-up, who picks the lunch spot or the order of demo-day talks.</li>
+      <li><strong>Parties and family nights:</strong> decide who does the dishes, who chooses the movie or who goes first in a board game.</li>
+      <li><strong>Streams and game nights:</strong> let chat watch a duck race to pick the next challenge.</li>
+    </ul>
+
+    <h3>Is it fair?</h3>
+    <p>Yes. In a normal race every duck has exactly the same chance. The finishing order is drawn at random the moment the race starts, then the ducks swim it out with realistic surges, overtakes and the occasional photo finish. Nothing is stored on a server, and your list stays in your own browser.</p>
+
+    <h3>Want a rigged duck race? Meet Undercurrent</h3>
+    <p>For pranks, Undercurrent lets you secretly choose which duck wins, and even who comes 2nd and 3rd. The race still looks completely natural: your duck might lead from the start or come from the back of the flock in the last few metres. There are no buttons, badges or switches on screen, so nobody watching can tell. <a href="pricing/">See Undercurrent plans</a>.</p>
+
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>How does the online duck race work?</summary>
+      <p>Type or paste your names, one per line. Each name becomes a rubber duck. Press Start and the ducks race down the river with lead changes, splashes and live commentary. The first duck across the finish line wins.</p>
+    </details>
+    <details>
+      <summary>Is the duck race random and fair?</summary>
+      <p>Yes. In the normal free race every duck has exactly the same chance of winning. The result is drawn with your browser's random number generator when the race starts.</p>
+    </details>
+    <details>
+      <summary>How many names can I add to the duck race?</summary>
+      <p>Up to 100 names. You can pick up to 10 winners per race and remove the winners to race again.</p>
+    </details>
+    <details>
+      <summary>Can I rig the duck race?</summary>
+      <p>With the optional paid Undercurrent mode you can secretly choose which duck wins (and 2nd and 3rd place). The race still looks natural and nothing on screen gives it away. After you unlock it we show you the secret gesture for phones and the keyboard trick for laptops. It's $0.99 to try for 48 hours, then $2.99 USD every two weeks, or $9.99 USD once for lifetime access. <a href="pricing/">See plans</a>.</p>
+    </details>
+    <details>
+      <summary>Can I use the duck race in class or on a projector?</summary>
+      <p>Yes. Use the full-screen button (or Shift + F) to show just the river, the leaderboard and the controls. It works on laptops, tablets, phones and smart boards with no download or sign-up.</p>
+    </details>
+    <details>
+      <summary>Can I use it for a raffle or giveaway?</summary>
+      <p>For pranks and fun between friends. Don't use it to decide real giveaways, raffles, bets or anything people have put money into.</p>
+    </details>
+    <details>
+      <summary>Do I need to sign up?</summary>
+      <p>No. The duck race is free with no account. Your names are saved only in your own browser.</p>
+    </details>
+    <p class="note">For pranks and fun between friends. Don't use it to decide real giveaways, raffles, bets or anything people have put money into.</p>
+  </article>
+
+  <footer>
+    <a href="pricing/">Plans</a>
+    <a href="privacy/">Privacy</a>
+    <a href="terms/">Terms</a>
+    <a href="mailto:riggedwheel@yahoo.com">Contact</a>
+    <span>© Quack Derby</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastAction" hidden></button><button type="button" class="x" id="toastX" aria-label="Dismiss">&times;</button></div>
+
+<div class="modal" id="accessModal">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="m-x" type="button" id="mClose" aria-label="Close">&times;</button>
+    <div class="m-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#duckmark"/><ellipse cx="42.6" cy="20.6" rx="2" ry="2.3" fill="#10324a"/></svg></div>
+    <div id="mLocked">
+      <h3 id="mTitle">Unlock Undercurrent</h3>
+      <p class="m-sub">Secretly choose which duck wins. The race looks completely random to everyone watching.</p>
+      <ul class="m-perks">
+        <li>Pick the winner, plus 2nd and 3rd place if you like</li>
+        <li>Natural races: comebacks, overtakes and close finishes</li>
+        <li>No buttons or badges on screen, nothing to spot</li>
+        <li>A secret gesture on phones, a keyboard trick on laptops</li>
+      </ul>
+      <a class="btn btn-coral m-cta" href="pricing/">See plans <span>from $0.99</span></a>
+      <p class="m-note"><a href="#" id="mIntro">Try it for $0.99</a> · Lifetime available · Secure checkout by Stripe</p>
+      <div class="m-div">Already subscribed?</div>
+      <form class="m-form" id="mForm">
+        <input id="mEmail" type="email" required autocomplete="email" placeholder="Email you paid with" aria-label="Email you paid with">
+        <button id="mSubmit" type="submit">Unlock</button>
+      </form>
+      <div class="m-err" id="mErr" role="alert"></div>
+    </div>
+    <div id="mUnlocked" hidden>
+      <h3>Undercurrent is on</h3>
+      <p class="m-sub">It's invisible: the page looks exactly the same. Pick your ducks before the race starts (or during the 3-2-1).</p>
+      <div class="howto">
+        <p><strong>Phone or tablet:</strong> long-press a racer's name in the list (or long-press a duck on the river) for about half a second.</p>
+        <p><strong>Keyboard:</strong> click on an empty part of the page, then type the first letters of the name. Shift-click a name works too.</p>
+        <p>First pick wins, second pick comes 2nd, third comes 3rd. The little duck in the corner winks once for each pick. Picks reset after every race. Press Backspace (outside the name box) to clear them.</p>
+      </div>
+      <button class="btn btn-ghost m-cta" type="button" id="mGotIt">Got it</button>
+    </div>
+    <p class="m-foot"><a href="https://billing.stripe.com/p/login/eVqdR9fre1JP4Kv5JY7IY00">Manage subscription</a><span>·</span><a href="mailto:riggedwheel@yahoo.com">Need help?</a></p>
+  </div>
+</div>
+
+<script>
+// ================= CONFIG =================
+const SITE = 'duck';                                   // sent to the Worker
+const API = 'https://wheel-access.riggewheel.workers.dev';
+const LINKS = {                                        // Stripe payment links (COO fills these in)
+  intro: 'https://buy.stripe.com/bJe8wP0wkewB7WH3BQ7IY0c',        // $0.99 / 48 h, then $2.99 every 2 weeks
+  sub: 'https://buy.stripe.com/bJe00j0wkfAFfp9fky7IY0b',            // $2.99 every 2 weeks
+  lifetime: 'https://buy.stripe.com/5kQdR9gvi4W16SD7S67IY0d'   // $9.99 one-time
+};
+const ACCESS_KEY = SITE + '_access';
+const RECHECK_MS = 24 * 60 * 60 * 1000;
+
+// ================= PAYWALL CLIENT (from _platform/paywall-client.js, model A parts) =================
+function isMockPay() {
+  try { return new URLSearchParams(location.search).get('mockpay') === '1'; }
+  catch (e) { return false; }
+}
+async function _paywallPost(path, payload) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const r = await fetch(API + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ site: SITE }, payload)),
+      signal: ctrl.signal,
+    });
+    if (r.status >= 500) throw new Error('server_' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+async function verifyAccess(q) {
+  if (isMockPay()) return { active: true, email: (q && q.email) || 'mock@example.com' };
+  const res = await _paywallPost('/verify', q);
+  return { active: res.active === true, email: res.email || null };
+}
+
+// ================= UTILITIES =================
+const $ = (id) => document.getElementById(id);
+const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+let toastTimer = null;
+function toast(msg, opts = {}) {
+  const t = $('toast'), a = $('toastAction');
+  $('toastMsg').textContent = msg;
+  if (opts.action) { a.hidden = false; a.textContent = opts.action; a.onclick = () => { hideToast(); opts.onAction(); }; }
+  else { a.hidden = true; a.onclick = null; }
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, opts.ms || 5000);
+}
+function hideToast() { $('toast').classList.remove('show'); }
+$('toastX').onclick = hideToast;
+
+// Payment links: TODO placeholders show a friendly toast instead of navigating
+function openLink(key) {
+  const url = LINKS[key];
+  if (!url || url.indexOf('TODO') === 0) { toast('Checkout opens soon. Check back in a little while!'); return; }
+  location.href = url;
+}
+
+// ================= ACCESS STATE =================
+function readAccess() { try { return JSON.parse(lsGet(ACCESS_KEY)); } catch (e) { return null; } }
+function saveAccess(email) { lsSet(ACCESS_KEY, JSON.stringify({ email: email || null, checked: Date.now() })); refreshAccess(); }
+function clearAccess() { lsDel(ACCESS_KEY); refreshAccess(); }
+let hasAccess = false;
+function refreshAccess() {
+  hasAccess = isMockPay() || !!readAccess();
+  document.body.classList.toggle('has-access', hasAccess);
+}
+refreshAccess();
+
+const HOWTO_SHORT = 'Before a race, long-press a racer\u2019s name (or type its first letters on a keyboard). The corner duck winks once per pick.';
+
+function openAccessModal() {
+  $('mLocked').hidden = hasAccess; $('mUnlocked').hidden = !hasAccess;
+  $('mErr').textContent = '';
+  $('accessModal').classList.add('open');
+  setTimeout(() => (hasAccess ? $('mGotIt') : $('mEmail')).focus(), 60);
+}
+function closeAccessModal() { $('accessModal').classList.remove('open'); }
+$('mClose').onclick = closeAccessModal;
+$('mGotIt').onclick = closeAccessModal;
+$('accessModal').addEventListener('click', e => { if (e.target === $('accessModal')) closeAccessModal(); });
+$('promoBtn').onclick = openAccessModal;
+$('mIntro').onclick = (e) => { e.preventDefault(); openLink('intro'); };
+
+async function submitEmail(e) {
+  if (e) e.preventDefault();
+  const email = $('mEmail').value.trim();
+  if (!email) return;
+  const btn = $('mSubmit'), err = $('mErr');
+  btn.disabled = true; btn.textContent = 'Checking…'; err.textContent = '';
+  try {
+    const r = await verifyAccess({ email });
+    if (r.active) {
+      saveAccess(r.email || email.toLowerCase());
+      $('mLocked').hidden = true; $('mUnlocked').hidden = false;
+      setTimeout(() => $('mGotIt').focus(), 30);
+    } else {
+      err.textContent = 'No active plan found for that email. Use the email you paid with.';
+    }
+  } catch (ex) {
+    err.innerHTML = 'Couldn\u2019t reach the server. <button type="button" id="mRetry">Try again</button>';
+    $('mRetry').onclick = submitEmail;
+  } finally { btn.disabled = false; btn.textContent = 'Unlock'; }
+}
+$('mForm').addEventListener('submit', submitEmail);
+
+async function confirmSession(sid) {
+  try {
+    const r = await verifyAccess({ session_id: sid });
+    if (r.active) {
+      saveAccess(r.email);
+      toast('Payment confirmed: Undercurrent is unlocked! ' + HOWTO_SHORT, { ms: 14000, action: 'How it works', onAction: openAccessModal });
+    } else {
+      toast('Thanks! We couldn\u2019t confirm the payment yet. Enter the email you paid with to unlock.', { ms: 12000, action: 'Enter email', onAction: openAccessModal });
+    }
+  } catch (e) {
+    toast('Couldn\u2019t reach the server to confirm your payment.', { ms: 20000, action: 'Retry', onAction: () => confirmSession(sid) });
+  }
+}
+
+async function initAccess() {
+  const params = new URLSearchParams(location.search);
+  const sid = params.get('session_id');
+  const unlock = params.get('unlock');
+  if (sid || unlock) {
+    params.delete('session_id'); params.delete('unlock');
+    const q = params.toString();
+    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+  }
+  if (sid) { await confirmSession(sid); return; }
+  if (unlock) openAccessModal();
+  const a = readAccess();
+  if (a && a.email && Date.now() - (a.checked || 0) > RECHECK_MS && !isMockPay()) {
+    try {
+      const r = await verifyAccess({ email: a.email });
+      if (r.active) saveAccess(r.email || a.email); else clearAccess();
+    } catch (e) { /* server unreachable: keep access */ }
+  }
+}
+
+// ================= SOUND (WebAudio synth) =================
+const Sfx = (() => {
+  let ac = null, master = null, noiseBuf = null, crowd = null, crowdGain = null;
+  let muted = lsGet('duck_muted') === '1';
+  function init() {
+    if (ac) { if (ac.state === 'suspended') ac.resume(); return true; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = muted ? 0 : 0.8; master.connect(ac.destination);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return true;
+  }
+  function env(g, t, a, peak, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
+  function quack(pitch = 1, vol = 0.25, when = 0) {
+    if (!ac || muted) return;
+    const t = ac.currentTime + when;
+    const o = ac.createOscillator(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(560 * pitch, t); o.frequency.exponentialRampToValueAtTime(330 * pitch, t + 0.16);
+    const f1 = ac.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.value = 1150 * pitch; f1.Q.value = 3.5;
+    const f2 = ac.createBiquadFilter(); f2.type = 'peaking'; f2.frequency.value = 2600; f2.gain.value = 8;
+    const g = ac.createGain(); env(g, t, 0.012, vol, 0.17);
+    o.connect(f1); f1.connect(f2); f2.connect(g); g.connect(master);
+    o.start(t); o.stop(t + 0.22);
+  }
+  function noise(dur, type, freq, q, vol, when = 0) {
+    if (!ac || muted) return;
+    const t = ac.currentTime + when;
+    const s = ac.createBufferSource(); s.buffer = noiseBuf; s.playbackRate.value = rand(0.8, 1.2);
+    const f = ac.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    const g = ac.createGain(); env(g, t, 0.01, vol, dur);
+    s.connect(f); f.connect(g); g.connect(master);
+    s.start(t, Math.random()); s.stop(t + dur + 0.05);
+  }
+  function tone(freq, dur, type = 'sine', vol = 0.2, when = 0, slide = 0) {
+    if (!ac || muted) return;
+    const t = ac.currentTime + when;
+    const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(freq * slide, t + dur);
+    const g = ac.createGain(); env(g, t, 0.01, vol, dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+  }
+  return {
+    init,
+    get muted() { return muted; },
+    setMuted(m) { muted = m; lsSet('duck_muted', m ? '1' : '0'); if (master) master.gain.value = m ? 0 : 0.8; if (m) this.crowdStop(); },
+    quack, quackQuack(p = 1) { quack(p, 0.28); quack(p * 0.96, 0.24, 0.2); },
+    splash(vol = 0.12) { noise(0.22, 'lowpass', 1400, 0.7, vol); },
+    beep(hi) { tone(hi ? 1046 : 660, hi ? 0.45 : 0.16, 'triangle', 0.22); },
+    shutter() { noise(0.05, 'highpass', 3000, 0.7, 0.35); noise(0.06, 'highpass', 2500, 0.7, 0.3, 0.09); },
+    fanfare() { [523, 659, 784, 1046].forEach((f, i) => tone(f, i === 3 ? 0.6 : 0.16, 'triangle', 0.2, i * 0.13)); [0.7, 0.9].forEach((w, i) => quack(1.1 - i * 0.08, 0.26, w)); },
+    cheer() { noise(1.8, 'bandpass', 900, 0.6, 0.22); noise(1.5, 'bandpass', 1800, 0.8, 0.12, 0.1); },
+    crowdStart() {
+      if (!ac || muted || crowd) return;
+      crowd = ac.createBufferSource(); crowd.buffer = noiseBuf; crowd.loop = true;
+      const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 800; f.Q.value = 0.5;
+      crowdGain = ac.createGain(); crowdGain.gain.value = 0.0001;
+      crowd.connect(f); f.connect(crowdGain); crowdGain.connect(master); crowd.start();
+      crowdGain.gain.exponentialRampToValueAtTime(0.03, ac.currentTime + 1);
+    },
+    crowdLevel(v) { if (crowdGain && ac) crowdGain.gain.setTargetAtTime(0.02 + v * 0.08, ac.currentTime, 0.4); },
+    crowdStop() { if (crowd && ac) { const c = crowd; crowdGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.4); setTimeout(() => { try { c.stop(); } catch (e) {} }, 1800); } crowd = null; crowdGain = null; }
+  };
+})();
+const ICON_SOUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const ICON_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+function paintMute() { const b = $('muteBtn'); b.innerHTML = Sfx.muted ? ICON_MUTE : ICON_SOUND; b.setAttribute('aria-label', Sfx.muted ? 'Unmute sound' : 'Mute sound'); b.setAttribute('aria-pressed', Sfx.muted ? 'true' : 'false'); }
+$('muteBtn').onclick = () => { Sfx.init(); Sfx.setMuted(!Sfx.muted); paintMute(); if (!Sfx.muted) Sfx.quack(1.05, 0.2); };
+paintMute();
+
+// ================= RACERS =================
+const COLORS = ['#ffc52e', '#ff8a3d', '#ff6fa8', '#5fd3a4', '#55b7ff', '#b08cff', '#ff5a5a', '#f4efe2', '#9be15d', '#2ec4c9'];
+const DEFAULT_NAMES = ['Ava', 'Ben', 'Chloe', 'Diego', 'Ella', 'Finn', 'Grace', 'Hugo'];
+const MAX_DUCKS = 100;
+let racers = [];          // {name, color}
+let picks = [];           // racer indices chosen in secret (1st, 2nd, 3rd...)
+let settings = { len: 'normal', winners: 1 };
+try { Object.assign(settings, JSON.parse(lsGet('duck_settings')) || {}); } catch (e) {}
+
+function parseNames(text) {
+  let parts = text.split(/\r?\n/);
+  if (parts.filter(s => s.trim()).length <= 1 && text.indexOf(',') >= 0) parts = text.split(',');
+  const out = parts.map(s => s.trim().replace(/\s+/g, ' ').slice(0, 40)).filter(Boolean);
+  return out;
+}
+let overLimitWarned = false;
+function syncRacers(fromInput = true) {
+  let names = parseNames($('names').value);
+  if (names.length > MAX_DUCKS) {
+    if (!overLimitWarned) { toast('Up to 100 ducks per race. Only the first 100 names will race.'); overLimitWarned = true; }
+    names = names.slice(0, MAX_DUCKS);
+  } else overLimitWarned = false;
+  racers = names.map((name, i) => ({ name, color: COLORS[i % COLORS.length] }));
+  picks = picks.filter(i => i < racers.length);
+  $('countLbl').textContent = racers.length + ' / ' + MAX_DUCKS + ' ducks';
+  if (fromInput) lsSet('duck_names', $('names').value);
+  renderChips();
+  settings.winners = clamp(settings.winners, 1, Math.max(1, Math.min(10, racers.length)));
+  paintWinners();
+  if (race.state === 'idle' || race.state === 'done') setupIdle();
+}
+function setNames(list) { $('names').value = list.join('\n'); syncRacers(); }
+function renderChips() {
+  const c = $('chips');
+  c.innerHTML = racers.map((r, i) => `<button type="button" class="chip" data-i="${i}"><i style="background:${r.color}"></i><span>${escapeHtml(r.name)}</span></button>`).join('');
+}
+let namesTimer = null;
+$('names').addEventListener('input', () => { clearTimeout(namesTimer); namesTimer = setTimeout(syncRacers, 250); });
+$('shuffleBtn').onclick = () => setNames(shuffleArr(parseNames($('names').value)));
+$('sortBtn').onclick = () => setNames(parseNames($('names').value).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })));
+$('numBtn').onclick = () => setNames(Array.from({ length: 20 }, (_, i) => String(i + 1)));
+$('clearBtn').onclick = () => { setNames([]); $('names').focus(); };
+
+// options
+function paintLen() { document.querySelectorAll('#lenSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.len === settings.len ? 'true' : 'false')); }
+document.querySelectorAll('#lenSeg button').forEach(b => b.onclick = () => { settings.len = b.dataset.len; lsSet('duck_settings', JSON.stringify(settings)); paintLen(); if (race.state === 'idle') setupIdle(); });
+function paintWinners() {
+  $('winOut').textContent = settings.winners;
+  $('removeBtn').textContent = settings.winners > 1 ? 'Remove winners & race again' : 'Remove winner & race again';
+}
+$('winMinus').onclick = () => { settings.winners = Math.max(1, settings.winners - 1); lsSet('duck_settings', JSON.stringify(settings)); paintWinners(); };
+$('winPlus').onclick = () => { settings.winners = Math.min(10, Math.max(1, racers.length), settings.winners + 1); lsSet('duck_settings', JSON.stringify(settings)); paintWinners(); };
+
+// ================= CANVAS / RENDERING =================
+const canvas = $('river'), ctx = canvas.getContext('2d');
+const stage = $('stage');
+let W = 600, H = 300, DPR = 1;
+let G = {};                   // geometry
+const spriteCache = new Map();
+let bankTop = null, bankBot = null;
+const LEN = { short: { T: 11, D: 3.2 }, normal: { T: 18, D: 5 }, long: { T: 30, D: 8 } };
+
+function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  if (amt < 0) { r *= 1 + amt; g *= 1 + amt; b *= 1 + amt; } else { r += (255 - r) * amt; g += (255 - g) * amt; b += (255 - b) * amt; }
+  return `rgb(${r | 0},${g | 0},${b | 0})`;
+}
+
+// Original rubber duck, facing right. Canvas is 1.18S wide x S tall; waterline at 0.8S.
+function makeDuck(color, S) {
+  const key = color + '|' + Math.round(S * DPR);
+  if (spriteCache.has(key)) return spriteCache.get(key);
+  const c = document.createElement('canvas');
+  const px = S * DPR;
+  c.width = Math.ceil(px * 1.18); c.height = Math.ceil(px);
+  const g = c.getContext('2d');
+  g.scale(px, px);
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  const outline = 'rgba(16,50,74,0.55)';
+  const dark = shade(color, -0.18);
+  // tail + body
+  g.beginPath();
+  g.moveTo(0.06, 0.38);
+  g.quadraticCurveTo(0.1, 0.52, 0.2, 0.55);
+  g.bezierCurveTo(0.34, 0.47, 0.6, 0.5, 0.78, 0.5);
+  g.bezierCurveTo(0.98, 0.52, 1.0, 0.8, 0.86, 0.9);
+  g.bezierCurveTo(0.7, 0.98, 0.3, 0.98, 0.16, 0.86);
+  g.bezierCurveTo(0.06, 0.78, 0.03, 0.58, 0.06, 0.38);
+  g.closePath();
+  const bodyGrad = g.createLinearGradient(0, 0.45, 0, 0.95);
+  bodyGrad.addColorStop(0, shade(color, 0.12)); bodyGrad.addColorStop(1, dark);
+  g.fillStyle = bodyGrad; g.fill();
+  g.lineWidth = 0.025; g.strokeStyle = outline; g.stroke();
+  // head
+  g.beginPath(); g.arc(0.74, 0.33, 0.2, 0, Math.PI * 2);
+  const headGrad = g.createRadialGradient(0.68, 0.25, 0.02, 0.74, 0.33, 0.22);
+  headGrad.addColorStop(0, shade(color, 0.3)); headGrad.addColorStop(1, color);
+  g.fillStyle = headGrad; g.fill(); g.stroke();
+  // beak
+  g.beginPath();
+  g.moveTo(0.9, 0.3);
+  g.quadraticCurveTo(1.06, 0.29, 1.15, 0.36);
+  g.quadraticCurveTo(1.06, 0.42, 0.9, 0.42);
+  g.closePath();
+  g.fillStyle = color === '#ff8a3d' || color === '#ff5a5a' ? '#ffd23a' : '#ff7a2e'; g.fill();
+  g.lineWidth = 0.02; g.stroke();
+  g.beginPath(); g.moveTo(0.92, 0.365); g.quadraticCurveTo(1.02, 0.37, 1.12, 0.365); g.strokeStyle = 'rgba(120,40,0,0.45)'; g.lineWidth = 0.015; g.stroke();
+  // wing
+  g.beginPath();
+  g.moveTo(0.3, 0.64);
+  g.bezierCurveTo(0.38, 0.56, 0.6, 0.58, 0.64, 0.66);
+  g.bezierCurveTo(0.6, 0.76, 0.42, 0.78, 0.3, 0.64);
+  g.fillStyle = dark; g.fill();
+  g.strokeStyle = 'rgba(16,50,74,0.3)'; g.lineWidth = 0.018; g.stroke();
+  // cheek
+  g.beginPath(); g.ellipse(0.82, 0.4, 0.045, 0.028, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(255,110,110,0.35)'; g.fill();
+  // eye
+  g.beginPath(); g.ellipse(0.8, 0.28, 0.034, 0.042, 0, 0, Math.PI * 2); g.fillStyle = '#10324a'; g.fill();
+  g.beginPath(); g.arc(0.81, 0.265, 0.012, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+  // shine
+  g.beginPath(); g.ellipse(0.66, 0.22, 0.06, 0.03, -0.7, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,0.6)'; g.fill();
+  g.beginPath(); g.ellipse(0.42, 0.56, 0.1, 0.022, -0.1, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fill();
+  spriteCache.set(key, c);
+  return c;
+}
+
+function makeBank(top) {
+  // repeating tile of riverbank with grass, reeds and stones; drawn once per resize
+  const tw = 640, th = Math.ceil(top ? G.riverTop : H - G.riverBot) + 4;
+  const c = document.createElement('canvas'); c.width = tw * DPR; c.height = th * DPR;
+  const g = c.getContext('2d'); g.scale(DPR, DPR);
+  const grad = g.createLinearGradient(0, 0, 0, th);
+  if (top) { grad.addColorStop(0, '#7cc46a'); grad.addColorStop(1, '#5aa653'); } else { grad.addColorStop(0, '#5aa653'); grad.addColorStop(1, '#4b9447'); }
+  g.fillStyle = grad; g.fillRect(0, 0, tw, th);
+  let seed = top ? 7 : 19;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  // sandy edge
+  g.fillStyle = '#e9d9a6';
+  g.beginPath();
+  if (top) { g.moveTo(0, th); for (let x = 0; x <= tw; x += 16) g.lineTo(x, th - 5 - rnd() * 4); g.lineTo(tw, th); }
+  else { g.moveTo(0, 0); for (let x = 0; x <= tw; x += 16) g.lineTo(x, 4 + rnd() * 4); g.lineTo(tw, 0); }
+  g.closePath(); g.fill();
+  // bushes & grass tufts
+  for (let i = 0; i < 14; i++) {
+    const x = rnd() * tw, y = top ? rnd() * (th - 14) + 4 : 10 + rnd() * (th - 12);
+    const r = 5 + rnd() * 9;
+    g.fillStyle = rnd() > 0.5 ? '#4e9a49' : '#68b85b';
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.arc(x + r * 0.9, y + 2, r * 0.8, 0, Math.PI * 2); g.arc(x - r * 0.8, y + 3, r * 0.7, 0, Math.PI * 2); g.fill();
+  }
+  // reeds (cattails) along the water edge
+  for (let i = 0; i < 10; i++) {
+    const x = rnd() * tw, h = 10 + rnd() * 14;
+    const base = top ? th - 4 : 6;
+    g.strokeStyle = '#3f7d3a'; g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(x, base); g.quadraticCurveTo(x + 2, base - h * 0.5, x + 1, base - h); g.stroke();
+    g.fillStyle = '#8a5a2b'; g.beginPath(); g.ellipse(x + 1, base - h + 2, 2, 4.5, 0, 0, Math.PI * 2); g.fill();
+  }
+  // flowers
+  for (let i = 0; i < 12; i++) {
+    const x = rnd() * tw, y = 4 + rnd() * (th - 10);
+    g.fillStyle = ['#fff', '#ffe066', '#ff9ec7'][i % 3];
+    g.beginPath(); g.arc(x, y, 1.6, 0, Math.PI * 2); g.fill();
+  }
+  return { c, tw, th };
+}
+
+// water sparkle marks (one tile, repeated)
+const WAVES = [];
+for (let i = 0; i < 70; i++) WAVES.push({ x: Math.random() * 900, y: Math.random(), l: 6 + Math.random() * 14 });
+
+function resize() {
+  const r = stage.getBoundingClientRect();
+  W = Math.max(280, r.width); H = Math.max(200, r.height);
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  spriteCache.clear();
+  G.riverTop = Math.round(H * 0.17);
+  G.riverBot = Math.round(H * 0.94);
+  G.riverH = G.riverBot - G.riverTop;
+  bankTop = makeBank(true); bankBot = makeBank(false);
+  layoutDucks();
+  labelCacheClear();
+  if (race.state !== 'racing' && race.state !== 'countdown') drawFrame(performance.now());
+}
+
+// ================= RACE MODEL =================
+// Every race (fair or Undercurrent) goes through the same code: a finishing order is chosen,
+// finishing times are drawn for each place, and each duck gets a random swimming "style"
+// (fast starter / closer / steady) plus surges. Only the finishing order differs.
+const race = { state: 'idle', ducks: [], t: 0, T: 18, D: 1000, startX: 0, finishX: 0, cam: 0, order: [], photo: false, countdown: 0, lastLeader: -1, nextComment: 0, said: {}, speed: 1, flash: 0, k: 1 };
+const RAMP = 0.45;
+const teff = (t) => t <= 0 ? 0 : t - RAMP + RAMP * Math.exp(-t / RAMP);
+
+function newDuck(i) {
+  return { i, name: racers[i].name, color: racers[i].color, lane: 0, T: 999, a: 0, b1: 0, b2: 0, p1: 0, p2: 0, s1: 0, p: 0, bob: Math.random() * 6.28, bobSp: rand(2.2, 3.4), hop: 0, place: 0, prevRank: 0 };
+}
+function setupIdle() {
+  race.state = 'idle'; race.t = 0; race.cam = 0; race.flash = 0; confetti.length = 0; drops.length = 0;
+  const cfg = LEN[settings.len] || LEN.normal;
+  race.T = cfg.T; race.Dfac = cfg.D;
+  race.ducks = racers.map((r, i) => newDuck(i));
+  const lanes = shuffleArr(race.ducks.map((d, i) => i));
+  race.ducks.forEach((d, j) => { d.lane = race.ducks.length === 1 ? 0.5 : lanes[j] / (race.ducks.length - 1); });
+  layoutDucks();
+  $('results').hidden = true; $('board').hidden = true;
+  $('startBtn').disabled = racers.length < 2;
+  $('startBtn').textContent = 'Start race';
+  setTicker(racers.length < 2 ? 'Add at least 2 names to start a duck race.' : 'The ducks are on the line. Press Start!');
+  canvas.setAttribute('aria-label', racers.length + ' rubber ducks lined up at the start of the river race');
+  drawFrame(performance.now());
+}
+function layoutDucks() {
+  const n = Math.max(1, race.ducks.length);
+  G.S = clamp(G.riverH / (2.1 + Math.sqrt(n) * 0.78), 16, 60);
+  race.D = W * (race.Dfac || 5);
+  race.startX = Math.max(W * 0.2, G.S * 1.4);
+  race.finishX = race.startX + race.D;
+  sortedByLane = race.ducks.slice().sort((a, b) => a.lane - b.lane);
+}
+let sortedByLane = [];
+function duckScale(d) { return 0.82 + 0.3 * d.lane; }
+function duckWaterY(d) { const top = G.riverTop + G.S * 0.72, bot = G.riverBot - G.S * 0.18; return top + d.lane * (bot - top); }
+
+function drawFinishTimes(n, T) {
+  // N independent draws sorted: realistic spacing. Sometimes squeeze 1st/2nd for a photo finish.
+  const z = Array.from({ length: n }, () => { let u = 0, v = 0; while (!u) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }).sort((a, b) => a - b);
+  const spread = 0.055;
+  const times = z.map(x => T * (1 + spread * (x - z[0])));
+  if (n >= 2 && Math.random() < 0.32) {
+    times[1] = times[0] + T * rand(0.003, 0.01);
+    for (let i = 2; i < n; i++) times[i] = Math.max(times[i], times[i - 1] + T * 0.002);
+  }
+  if (n >= 3 && Math.random() < 0.2) times[2] = Math.max(times[1] + T * rand(0.004, 0.012), Math.min(times[2], times[1] + T * 0.02));
+  for (let i = 3; i < n; i++) times[i] = Math.max(times[i], times[i - 1] + T * 0.001);
+  return times;
+}
+function startRace() {
+  if (racers.length < 2) { toast('Add at least 2 names first.'); return; }
+  if (race.state === 'countdown' || race.state === 'racing') return;
+  Sfx.init();
+  if (race.state === 'done') setupIdle();
+  race.state = 'countdown'; race.countdown = 0; race.cdStep = -1;
+  $('startBtn').disabled = true; $('startBtn').textContent = 'Racing…';
+  $('results').hidden = true;
+  setTicker('Ready… steady…');
+  lastFrame = performance.now();
+  requestAnimationFrame(loop);
+}
+function goRace() {
+  // finishing order: secret picks first (if any), then everyone else at random
+  const n = race.ducks.length;
+  const chosen = hasAccess ? picks.filter((v, i, a) => v < n && a.indexOf(v) === i) : [];
+  picks = [];
+  const rest = shuffleArr([...Array(n).keys()].filter(i => chosen.indexOf(i) < 0));
+  race.order = chosen.concat(rest);
+  const times = drawFinishTimes(n, race.T);
+  race.order.forEach((di, place) => {
+    const d = race.ducks[di];
+    d.T = times[place]; d.place = place + 1;
+    d.a = rand(-0.1, 0.1); d.b1 = rand(-0.03, 0.03); d.b2 = rand(-0.012, 0.012);
+    d.p1 = rand(0, 6.283); d.p2 = rand(0, 6.283);
+    const c1 = d.a + d.b1 * Math.sin(2 * Math.PI + d.p1) + d.b2 * Math.sin(2.5 * 2 * Math.PI + d.p2);
+    d.s1 = (1 - Math.PI * c1) / d.T;
+  });
+  race.k = Math.min(settings.winners, n);
+  const t1 = race.ducks[race.order[0]].T, t2 = race.ducks[race.order[1]].T;
+  race.photo = (t2 - t1) < 0.24;
+  race.t1 = t1; race.t2 = t2;
+  race.endT = race.ducks[race.order[race.k - 1]].T + 1.4;
+  race.t = 0; race.state = 'racing'; race.lastLeader = -1; race.nextComment = 2.2; race.said = {}; race.flashed = false; race.lastSwap = 0;
+  race.ducks.forEach(d => { d.p = 0; d.prevRank = 0; });
+  race.finishers = []; lastBoard = '';
+  $('board').hidden = false;
+  setTicker('And they\u2019re off!');
+  Sfx.crowdStart();
+}
+function progressOf(d, tt) {
+  if (tt <= 0) return 0;
+  const u = tt / d.T;
+  if (u >= 1) { const tau = tt - d.T; return 1 + d.s1 * 2.2 * (1 - Math.exp(-tau / 2.2)); }
+  const g = Math.sin(Math.PI * u);
+  return u + g * (d.a + d.b1 * Math.sin(2 * Math.PI * u + d.p1) + d.b2 * Math.sin(5 * Math.PI * u + d.p2));
+}
+
+// ================= COMMENTARY =================
+function setTicker(msg) {
+  const el = $('tickerText');
+  el.textContent = msg; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+function commentary(ranked) {
+  const t = race.t, lead = ranked[0], second = ranked[1];
+  const leadP = lead.p;
+  if (lead.i !== race.lastLeader) {
+    const prev = race.lastLeader;
+    race.lastLeader = lead.i;
+    if (prev >= 0 && t - race.lastSwap > 1.1 && leadP < 0.995) {
+      race.lastSwap = t;
+      setTicker(pickOne([`${lead.name} takes the lead!`, `${lead.name} paddles past ${race.ducks[prev].name}!`, `New leader: ${lead.name}!`, `${lead.name} surges to the front!`]));
+      race.nextComment = t + 1.8; return;
+    }
+  }
+  if (t < race.nextComment) return;
+  race.nextComment = t + rand(1.7, 2.6);
+  if (leadP > 0.82 && !race.said.final) { race.said.final = 1; setTicker(`Into the final stretch! ${lead.name} leads, ${second.name} is right there!`); return; }
+  if (leadP > 0.48 && !race.said.half) { race.said.half = 1; setTicker(`Halfway! ${lead.name} leads by a beak from ${second.name}.`); return; }
+  // biggest climber over the last stretch
+  let best = null, gain = 0;
+  ranked.forEach((d, r) => { const g = d.prevRank - r; if (g > gain) { gain = g; best = d; } });
+  if (best && gain >= Math.max(2, ranked.length * 0.08) && best !== lead) {
+    setTicker(pickOne([`${best.name} is coming from the back of the flock!`, `Watch ${best.name}, flying up on the outside!`, `${best.name} has found a current!`, `${best.name} moves up into ${ordinal(ranked.indexOf(best) + 1)}!`]));
+  } else {
+    setTicker(pickOne([`${lead.name} still out in front.`, `${second.name} is chasing ${lead.name} hard.`, `What a splash from ${pickOne(ranked).name}!`, `It\u2019s tight at the front!`, `${ranked[ranked.length - 1].name} is taking the scenic route.`]));
+  }
+  ranked.forEach((d, r) => d.prevRank = r);
+}
+function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+
+// ================= PARTICLES =================
+const drops = [], confetti = [];
+function addDrops(x, y, n, power = 1) {
+  if (drops.length > 220) return;
+  for (let i = 0; i < n; i++) drops.push({ x, y, vx: rand(-40, 40) * power, vy: rand(-110, -50) * power, life: rand(0.35, 0.7), age: 0, r: rand(1, 2.4) });
+}
+function burstConfetti() {
+  const n = reduceMotion ? 40 : 170;
+  const cols = ['#ffc52e', '#ff6b4a', '#2fb3c7', '#ff6fa8', '#5fd3a4', '#ffffff', '#b08cff'];
+  for (let i = 0; i < n; i++) confetti.push({ x: rand(0, W), y: rand(-H * 0.6, -10), vx: rand(-30, 30), vy: rand(60, 160), rot: rand(0, 6), vr: rand(-6, 6), c: pickOne(cols), w: rand(5, 9), h: rand(3, 6), life: rand(3, 5) });
+}
+
+// ================= DRAW =================
+const labelCache = new Map();
+function labelCacheClear() { labelCache.clear(); }
+function getLabel(d) {
+  const fs = clamp(G.S * 0.3, 10, 14);
+  const key = d.i + '|' + d.name + '|' + fs;
+  let l = labelCache.get(key);
+  if (l) return l;
+  const txt = d.name.length > 16 ? d.name.slice(0, 15) + '…' : d.name;
+  const m = document.createElement('canvas').getContext('2d');
+  m.font = `700 ${fs}px Figtree, system-ui, sans-serif`;
+  const tw = Math.ceil(m.measureText(txt).width);
+  const w = tw + fs * 1.5 + 8, h = Math.ceil(fs * 1.6);
+  const c = document.createElement('canvas'); c.width = Math.ceil(w * DPR); c.height = Math.ceil((h + 4) * DPR);
+  const g = c.getContext('2d'); g.scale(DPR, DPR);
+  g.fillStyle = 'rgba(16,50,74,0.25)'; roundRect(g, 0, 2, w, h, h / 2); g.fill();
+  g.fillStyle = '#fff'; roundRect(g, 0, 0, w, h, h / 2); g.fill();
+  g.fillStyle = d.color; g.beginPath(); g.arc(h / 2, h / 2, fs * 0.32, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = 'rgba(16,50,74,0.35)'; g.lineWidth = 1; g.stroke();
+  g.fillStyle = '#10324a'; g.font = m.font; g.textBaseline = 'middle'; g.fillText(txt, h / 2 + fs * 0.55, h / 2 + 0.5);
+  l = { c, w, h };
+  labelCache.set(key, l);
+  return l;
+}
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+let highlight = { i: -1, until: 0 };
+function drawFrame(now) {
+  const time = now / 1000;
+  const cam = race.cam;
+  // river
+  const wg = ctx.createLinearGradient(0, G.riverTop, 0, G.riverBot);
+  wg.addColorStop(0, '#36bfd1'); wg.addColorStop(0.5, '#1d97b0'); wg.addColorStop(1, '#127c95');
+  ctx.fillStyle = wg; ctx.fillRect(0, G.riverTop, W, G.riverH);
+  // wave marks
+  ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+  ctx.beginPath();
+  const flow = time * 14, tileW = 900;
+  const off = ((cam - flow) % tileW + tileW) % tileW;
+  for (let k = -1; k * tileW - off < W + tileW; k++) {
+    for (const w of WAVES) {
+      const x = w.x + k * tileW - off; if (x < -30 || x > W + 30) continue;
+      const y = G.riverTop + 8 + w.y * (G.riverH - 12) + Math.sin(time * 1.6 + w.x) * 1.5;
+      ctx.moveTo(x, y); ctx.quadraticCurveTo(x + w.l / 2, y - 3, x + w.l, y);
+    }
+  }
+  ctx.stroke();
+  // banks (tiled, scroll with camera)
+  drawBank(bankTop, 0, cam);
+  drawBank(bankBot, G.riverBot - 4, cam);
+  // markers
+  drawCourseMarks(cam);
+  // ducks
+  const racing = race.state === 'racing';
+  const S = G.S;
+  // wakes
+  if (racing) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (const d of race.ducks) {
+      const sx = race.startX + d.p * race.D - cam; if (sx < -S * 2 || sx > W + S * 2) continue;
+      const sc = duckScale(d), w = S * sc * 1.18, y = duckWaterY(d);
+      const tail = sx - w * 0.95;
+      ctx.moveTo(tail, y - 1); ctx.quadraticCurveTo(tail - S * 0.3 * sc, y + 2, tail - S * 0.6 * sc, y - 1);
+      ctx.moveTo(tail + w * 0.2, y + S * 0.08); ctx.quadraticCurveTo(tail - S * 0.15, y + S * 0.18, tail - S * 0.45 * sc, y + S * 0.12);
+    }
+    ctx.stroke();
+  }
+  const bobAmp = reduceMotion ? 0.6 : 1.6;
+  for (const d of sortedByLane) {
+    const sx = race.startX + d.p * race.D - cam;
+    const sc = duckScale(d), w = S * sc * 1.18, h = S * sc;
+    if (sx < -10 || sx - w > W + 10) continue;
+    const y = duckWaterY(d);
+    const bob = Math.sin(time * d.bobSp + d.bob) * bobAmp * sc;
+    let hop = 0;
+    if (d.hop > 0) { hop = Math.sin((1 - d.hop) * Math.PI) * S * 0.6; }
+    const tilt = Math.sin(time * d.bobSp * 0.9 + d.bob) * (racing ? 0.07 : 0.04);
+    const spr = makeDuck(d.color, S * sc);
+    // ripple ring
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    ctx.beginPath(); ctx.ellipse(sx - w * 0.48, y + 1, w * 0.52, h * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.save();
+    ctx.translate(sx - w * 0.48, y + bob - hop);
+    ctx.rotate(tilt);
+    const cropH = hop > 0 ? 1 : 0.8;
+    ctx.drawImage(spr, 0, 0, spr.width, spr.height * cropH, -w * 0.52, -h * 0.8, w, h * cropH);
+    ctx.restore();
+  }
+  // droplets
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  for (const p of drops) { const x = p.x - cam; if (x < -5 || x > W + 5) continue; ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+  // labels
+  const showAll = race.ducks.length <= 16;
+  let labelSet = null;
+  if (!showAll) {
+    const ranked = race.state === 'idle' ? [] : race.ducks.slice().sort((a, b) => b.p - a.p).slice(0, 6);
+    labelSet = new Set(ranked.map(d => d.i));
+  }
+  for (const d of sortedByLane) {
+    const isHi = highlight.i === d.i && now < highlight.until;
+    if (!showAll && !labelSet.has(d.i) && !isHi) continue;
+    const sx = race.startX + d.p * race.D - cam;
+    const sc = duckScale(d), w = S * sc * 1.18, h = S * sc;
+    if (sx < -60 || sx - w > W + 60) continue;
+    const y = duckWaterY(d) + Math.sin(time * d.bobSp + d.bob) * bobAmp * sc - (d.hop > 0 ? Math.sin((1 - d.hop) * Math.PI) * S * 0.6 : 0);
+    const L = getLabel(d);
+    const lx = clamp(sx - w * 0.45 - L.w / 2, 2, W - L.w - 2), ly = Math.max(G.riverTop * 0.3, y - h * 0.86 - L.h - 2);
+    if (isHi) { ctx.save(); ctx.shadowColor = '#ffc52e'; ctx.shadowBlur = 14; }
+    ctx.drawImage(L.c, lx, ly, L.w, L.h + 4);
+    if (isHi) ctx.restore();
+  }
+  // countdown
+  const goFlash = race.state === 'racing' && race.t < 0.7;
+  if ((race.state === 'countdown' && race.cdStep >= 0) || goFlash) {
+    const labels = ['3', '2', '1', 'Quack!'];
+    const step = goFlash ? 3 : Math.min(3, race.cdStep);
+    const txt = labels[step];
+    const f = goFlash ? race.t / 0.75 : (race.cdFrac || 0);
+    const scale = 0.7 + 0.5 * Math.min(1, f * 4) - f * 0.15;
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.scale(scale, scale);
+    ctx.font = `800 ${Math.round(Math.min(W, H) * (step === 3 ? 0.2 : 0.3))}px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.globalAlpha = goFlash ? Math.max(0, 1 - race.t / 0.7) : 1;
+    ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(16,50,74,0.55)'; ctx.strokeText(txt, 0, 0);
+    ctx.fillStyle = step === 3 ? '#ffc52e' : '#ffffff'; ctx.fillText(txt, 0, 0);
+    ctx.restore();
+  }
+  // photo flash
+  if (race.flash > 0) {
+    ctx.fillStyle = `rgba(255,255,255,${race.flash * 0.85})`; ctx.fillRect(0, 0, W, H);
+  }
+  // confetti
+  for (const p of confetti) {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+  }
+}
+function drawBank(b, y, cam) {
+  if (!b) return;
+  const off = ((cam % b.tw) + b.tw) % b.tw;
+  for (let x = -off; x < W; x += b.tw) ctx.drawImage(b.c, x, y, b.tw, b.th);
+}
+function drawCourseMarks(cam) {
+  const top = G.riverTop, bot = G.riverBot;
+  // start rope with floats
+  const sx = race.startX - cam + 2;
+  if (sx > -20 && sx < W + 20) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2; ctx.setLineDash([2, 6]);
+    ctx.beginPath(); ctx.moveTo(sx, top); ctx.lineTo(sx, bot); ctx.stroke(); ctx.setLineDash([]);
+    for (let y = top + 8, k = 0; y < bot; y += 18, k++) { ctx.fillStyle = k % 2 ? '#ffffff' : '#ff5a4a'; ctx.beginPath(); ctx.arc(sx, y, 3.2, 0, Math.PI * 2); ctx.fill(); }
+    sign(sx, 'START', '#10324a');
+  }
+  // distance signs
+  [[0.25, '¼'], [0.5, 'HALF'], [0.75, '¾']].forEach(([f, t]) => {
+    const x = race.startX + race.D * f - cam;
+    if (x > -40 && x < W + 40) {
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      for (let y = top + 10; y < bot; y += 26) { ctx.beginPath(); ctx.arc(x, y, 1.8, 0, Math.PI * 2); ctx.fill(); }
+      sign(x, t, '#0f6f86');
+    }
+  });
+  // finish: checkered band
+  const fx = race.finishX - cam;
+  if (fx > -30 && fx < W + 30) {
+    const sq = 7;
+    for (let y = top, r = 0; y < bot; y += sq, r++) {
+      for (let c = 0; c < 2; c++) { ctx.fillStyle = (r + c) % 2 ? '#10324a' : '#ffffff'; ctx.fillRect(fx + c * sq - sq, y, sq, Math.min(sq, bot - y)); }
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(fx - sq, top, sq * 2, bot - top);
+    // posts + banner
+    ctx.fillStyle = '#8a5a2b'; ctx.fillRect(fx - 2, 2, 4, top - 2);
+    const bw = 76, bh = Math.min(22, top - 6);
+    if (bh > 10) {
+      ctx.fillStyle = '#ff6b4a'; roundRect(ctx, fx - bw / 2, 3, bw, bh, 6); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.round(bh * 0.6)}px 'Bricolage Grotesque', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('FINISH', fx, 3 + bh / 2 + 1);
+    }
+  }
+}
+function sign(x, txt, col) {
+  const top = G.riverTop; const h = Math.min(18, top - 8); if (h < 9) return;
+  ctx.font = `800 ${Math.round(h * 0.62)}px 'Bricolage Grotesque', sans-serif`;
+  const w = ctx.measureText(txt).width + 12;
+  ctx.fillStyle = '#8a5a2b'; ctx.fillRect(x - 1.5, top - h * 0.5, 3, h * 0.6);
+  ctx.fillStyle = col; roundRect(ctx, x - w / 2, top - h * 1.45, w, h, 5); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, top - h * 0.95 + 1);
+}
+
+// ================= LOOP =================
+let lastFrame = 0, boardTick = 0, rafOn = false, idleAnim = false;
+function loop(now) {
+  const dtReal = Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
+  lastFrame = now;
+  let dt = dtReal;
+  if (race.state === 'countdown') {
+    race.countdown += dt;
+    const step = Math.floor(race.countdown / 0.75);
+    race.cdFrac = (race.countdown % 0.75) / 0.75;
+    if (step !== race.cdStep) {
+      race.cdStep = step;
+      if (step < 3) { Sfx.beep(false); setTicker(['Ready…', 'Steady…', 'Almost…'][step]); }
+      else if (step === 3) { Sfx.beep(true); Sfx.quackQuack(1); goRace(); }
+    }
+  }
+  if (race.state === 'racing' || (race.state === 'countdown' && race.cdStep === 3)) {
+    if (race.state === 'racing') {
+      // slow motion for a photo finish
+      let sp = 1;
+      if (race.photo && race.t > race.t1 - 0.9 + RAMP && race.t < race.t2 + 0.15 + RAMP) sp = 0.35;
+      race.speed += (sp - race.speed) * Math.min(1, dt * 6);
+      dt *= race.speed;
+      race.t += dt;
+      const tt = teff(race.t);
+      for (const d of race.ducks) d.p = progressOf(d, tt);
+      // camera follows the leader, then holds at the finish line
+      let maxP = 0; for (const d of race.ducks) if (d.p > maxP) maxP = d.p;
+      const leadX = race.startX + maxP * race.D;
+      const target = clamp(leadX - W * 0.62, 0, race.finishX - W * 0.76);
+      race.cam += (target - race.cam) * Math.min(1, dtReal * 5);
+      // finishers
+      for (const d of race.ducks) {
+        if (tt >= d.T && race.finishers.indexOf(d) < 0) {
+          race.finishers.push(d);
+          const fx = race.finishX, y = duckWaterY(d);
+          addDrops(fx, y, 6, 1.2);
+          if (race.finishers.length === 1) {
+            if (race.photo) { race.flash = reduceMotion ? 0.3 : 1; Sfx.shutter(); setTicker('📸 Photo finish!'); }
+            Sfx.cheer();
+          }
+        }
+      }
+      if (race.flash > 0) race.flash = Math.max(0, race.flash - dtReal * 1.6);
+      // splashes & quacks
+      if (!reduceMotion && Math.random() < dt * Math.min(14, 3 + race.ducks.length * 0.15)) {
+        const d = pickOne(race.ducks); const sx = race.startX + d.p * race.D;
+        if (sx - race.cam > 0 && sx - race.cam < W) addDrops(sx - G.S * duckScale(d) * 0.9, duckWaterY(d), 4);
+      }
+      if (Math.random() < dt * 0.9) Sfx.quack(rand(0.85, 1.25), 0.1);
+      if (Math.random() < dt * 0.6) Sfx.splash(0.05);
+      Sfx.crowdLevel(clamp((maxP - 0.5) * 2, 0, 1));
+      // leaderboard & commentary
+      boardTick -= dtReal;
+      if (boardTick <= 0) {
+        boardTick = 0.25;
+        const ranked = race.ducks.slice().sort((a, b) => (b.p - a.p) || (a.T - b.T));
+        // finished ducks ranked by finish order
+        const fin = race.finishers.slice();
+        const rest = ranked.filter(d => fin.indexOf(d) < 0);
+        const full = fin.concat(rest);
+        paintBoard(full);
+        if (race.finishers.length === 0) commentary(full);
+      }
+      if (race.t >= race.endT + RAMP) finishRace();
+    }
+  }
+  // particles
+  for (let i = drops.length - 1; i >= 0; i--) { const p = drops[i]; p.age += dtReal; p.x += p.vx * dtReal; p.y += p.vy * dtReal; p.vy += 320 * dtReal; if (p.age > p.life) drops.splice(i, 1); }
+  for (let i = confetti.length - 1; i >= 0; i--) { const p = confetti[i]; p.life -= dtReal; p.x += (p.vx + Math.sin(p.rot) * 20) * dtReal; p.y += p.vy * dtReal; p.rot += p.vr * dtReal; if (p.life <= 0 || p.y > H + 20) confetti.splice(i, 1); }
+  for (const d of race.ducks) if (d.hop > 0) d.hop = Math.max(0, d.hop - dtReal * 2.2);
+  drawFrame(now);
+  const anyHop = race.ducks.some(d => d.hop > 0);
+  const keep = race.state === 'countdown' || race.state === 'racing' || confetti.length || drops.length || anyHop || now < highlight.until || idleAnim;
+  if (keep && !document.hidden) requestAnimationFrame(loop); else rafOn = false;
+}
+function kick() { if (!rafOn) { rafOn = true; lastFrame = performance.now(); requestAnimationFrame(loop); } }
+// keep the idle ducks bobbing gently while the arena is on screen
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { idleAnim = es[0].isIntersecting && !reduceMotion; if (idleAnim) kick(); }) : null;
+if (io) io.observe(stage);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+
+let lastBoard = '';
+function paintBoard(full) {
+  const n = W < 520 ? 3 : 5;
+  const top = full.slice(0, n);
+  const sig = top.map(d => d.i).join(',');
+  if (sig === lastBoard) return;
+  lastBoard = sig;
+  $('boardList').innerHTML = top.map((d, r) => `<li><span class="pos">${r + 1}</span><i style="background:${d.color}"></i><span class="nm">${escapeHtml(d.name)}</span></li>`).join('');
+}
+const raceLog = [];
+function finishRace() {
+  race.state = 'done';
+  Sfx.crowdStop();
+  const winners = race.order.slice(0, race.k).map(i => race.ducks[i]);
+  const w = winners[0];
+  const gap = race.t2 - race.t1;
+  setTicker(gap < 0.25 ? `${w.name} wins by a beak!` : gap < 0.7 ? `${w.name} wins by a feather!` : `${w.name} wins the Quack Derby!`);
+  $('resEyebrow').textContent = winners.length > 1 ? `Top ${winners.length}` : 'Winner';
+  $('champName').textContent = '🏆 ' + w.name;
+  const medals = ['🥇', '🥈', '🥉'];
+  const list = winners.length > 1 ? winners : race.order.slice(0, Math.min(3, race.ducks.length)).map(i => race.ducks[i]);
+  $('podium').innerHTML = list.map((d, r) => `<li><span class="medal">${medals[r] || ordinal(r + 1)}</span><i style="background:${d.color}"></i><span class="nm">${escapeHtml(d.name)}</span></li>`).join('');
+  $('results').hidden = false; $('board').hidden = true;
+  $('startBtn').disabled = false; $('startBtn').textContent = 'Race again';
+  canvas.setAttribute('aria-label', `Race finished. ${w.name} won.`);
+  burstConfetti(); Sfx.fanfare(); kick();
+  raceLog.unshift({ winners: winners.map(d => d.name), n: race.ducks.length, at: new Date() });
+  paintHistory();
+  race.lastWinners = winners.map(d => d.i);
+}
+function paintHistory() {
+  $('history').innerHTML = raceLog.slice(0, 12).map((h, i) => `<li>Race ${raceLog.length - i}: <b>${escapeHtml(h.winners[0])}</b>${h.winners.length > 1 ? ' · ' + h.winners.slice(1).map(escapeHtml).join(', ') : ''} <span style="opacity:.6">(${h.n} ducks)</span></li>`).join('');
+}
+function raceAgain() { setupIdle(); startRace(); }
+function removeWinners() {
+  const idx = new Set(race.lastWinners || []);
+  const names = racers.filter((r, i) => !idx.has(i)).map(r => r.name);
+  setNames(names);
+  if (racers.length < 2) { toast('Not enough ducks left to race. Add more names!'); return; }
+  startRace();
+}
+
+// ================= INPUT: buttons =================
+$('startBtn').onclick = () => { if (race.state === 'done') raceAgain(); else startRace(); };
+$('againBtn').onclick = raceAgain;
+$('removeBtn').onclick = removeWinners;
+$('resClose').onclick = () => { $('results').hidden = true; };
+
+// ================= UNDERCURRENT (secret picks) =================
+// No visible state anywhere. Confirmation = the corner duck winks (it also winks at random) + a tiny vibration.
+let lastSecretInput = 0;
+function wink(times = 1) {
+  const marks = document.querySelectorAll('.mark');
+  for (let k = 0; k < times; k++) {
+    setTimeout(() => { marks.forEach(m => m.classList.add('winking')); setTimeout(() => marks.forEach(m => m.classList.remove('winking')), 170); }, k * 320);
+  }
+  try { if (navigator.vibrate) navigator.vibrate(times > 1 ? [12, 60, 12] : 12); } catch (e) {}
+}
+function canPick() { return race.state === 'idle' || race.state === 'done' || race.state === 'countdown'; }
+function secretPick(i) {
+  lastSecretInput = Date.now();
+  if (!hasAccess) { openAccessModal(); return; }
+  if (!canPick() || i < 0 || i >= racers.length) return;
+  const at = picks.indexOf(i);
+  if (at >= 0) picks.splice(at, 1); else if (picks.length < 3) picks.push(i); else return;
+  wink(1);
+}
+function clearPicks() { lastSecretInput = Date.now(); if (hasAccess && picks.length) { picks = []; wink(2); } }
+// decoy: the corner duck winks now and then on its own
+(function decoyWink() {
+  setTimeout(() => { if (Date.now() - lastSecretInput > 4000 && !document.hidden) wink(1); decoyWink(); }, rand(7000, 16000));
+})();
+
+// chips: tap = find the duck (hop + quack); long-press or Shift-click = secret pick
+function bindLongPress(el, getIndex, onTap) {
+  let timer = null, sx = 0, sy = 0, fired = false;
+  el.addEventListener('pointerdown', e => {
+    if (e.button && e.button !== 0) return;
+    const i = getIndex(e); if (i < 0) return;
+    fired = false; sx = e.clientX; sy = e.clientY;
+    clearTimeout(timer);
+    timer = setTimeout(() => { fired = true; secretPick(i); }, 520);
+  });
+  const cancel = () => { clearTimeout(timer); timer = null; };
+  el.addEventListener('pointermove', e => { if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) cancel(); });
+  el.addEventListener('pointerup', e => {
+    const wasTimer = !!timer; cancel();
+    if (fired) { e.preventDefault(); return; }
+    if (wasTimer) { const i = getIndex(e); if (i >= 0) { if (e.shiftKey) secretPick(i); else onTap(i, e); } }
+  });
+  el.addEventListener('pointercancel', cancel);
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') cancel(); });
+  el.addEventListener('contextmenu', e => e.preventDefault());
+}
+function findDuck(i) {
+  Sfx.init();
+  const d = race.ducks[i]; if (!d) return;
+  d.hop = 1; highlight = { i, until: performance.now() + 1600 };
+  Sfx.quack(rand(0.9, 1.2), 0.22);
+  kick();
+}
+bindLongPress($('chips'), e => { const c = e.target.closest('.chip'); return c ? +c.dataset.i : -1; }, i => findDuck(i));
+// canvas: tap a duck = quack; long-press a duck (before the race) = secret pick
+function duckAt(e) {
+  const r = canvas.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  let best = -1, bd = Infinity;
+  for (const d of race.ducks) {
+    const sc = duckScale(d), w = G.S * sc * 1.18, h = G.S * sc;
+    const cx = race.startX + d.p * race.D - race.cam - w * 0.45, cy = duckWaterY(d) - h * 0.4;
+    const dist = Math.hypot((x - cx) / w, (y - cy) / h);
+    if (dist < bd) { bd = dist; best = d.i; }
+  }
+  return bd < 0.9 ? best : -1;
+}
+bindLongPress(canvas, duckAt, i => findDuck(i));
+
+// keyboard: type the first letters of a name (outside text fields); Backspace clears
+let typeBuf = '', typeTimer = null;
+window.addEventListener('keydown', e => {
+  const tag = (e.target && e.target.tagName) || '';
+  const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+  if (e.key === 'Escape') { if ($('accessModal').classList.contains('open')) closeAccessModal(); else if (!$('results').hidden) $('results').hidden = true; return; }
+  if (inField || e.ctrlKey || e.metaKey || e.altKey) return;
+  if ($('accessModal').classList.contains('open')) return;
+  if (e.shiftKey && (e.key === 'F' || e.key === 'f')) { e.preventDefault(); toggleFs(); return; }
+  if (e.shiftKey && (e.key === 'M' || e.key === 'm')) { e.preventDefault(); $('muteBtn').click(); return; }
+  if (e.key === 'Backspace') { if (hasAccess) { e.preventDefault(); clearPicks(); } return; }
+  if (e.key.length === 1 && !e.shiftKey && /[\p{L}\p{N} ]/u.test(e.key)) {
+    if (e.key === ' ' && !typeBuf) return; // let space do its normal thing
+    if (!hasAccess) return;
+    if (e.key === ' ') e.preventDefault();
+    typeBuf += e.key.toLowerCase();
+    clearTimeout(typeTimer);
+    typeTimer = setTimeout(resolveTyped, 800);
+  }
+});
+function resolveTyped() {
+  const q = typeBuf.trim(); typeBuf = '';
+  if (!q || !hasAccess || !canPick()) return;
+  let idx = racers.findIndex((r, i) => picks.indexOf(i) < 0 && r.name.toLowerCase().startsWith(q));
+  if (idx < 0) idx = racers.findIndex((r, i) => picks.indexOf(i) < 0 && r.name.toLowerCase().includes(q));
+  if (idx >= 0) secretPick(idx);
+}
+
+// ================= FULL SCREEN =================
+function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function setFsClass(on) { $('arena').classList.toggle('fs', on); document.body.classList.toggle('fs-on', on); $('fsBtn').setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); setTimeout(resize, 60); }
+function toggleFs() {
+  const a = $('arena');
+  const on = a.classList.contains('fs');
+  if (!on) {
+    setFsClass(true);
+    try { if (a.requestFullscreen) a.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); else if (a.webkitRequestFullscreen) a.webkitRequestFullscreen(); } catch (e) {}
+    if (!$('fsExit')) {
+      const b = document.createElement('button'); b.id = 'fsExit'; b.className = 'icon-btn'; b.type = 'button'; b.setAttribute('aria-label', 'Exit full screen');
+      b.innerHTML = '&times;'; b.style.cssText = 'position:absolute;right:10px;bottom:10px;z-index:5;font-size:1.4rem;opacity:.8';
+      b.onclick = toggleFs; $('stage').appendChild(b);
+    }
+  } else {
+    setFsClass(false);
+    const b = $('fsExit'); if (b) b.remove();
+    try { if (fsEl()) { if (document.exitFullscreen) document.exitFullscreen().catch(() => {}); else if (document.webkitExitFullscreen) document.webkitExitFullscreen(); } } catch (e) {}
+  }
+}
+function onFsChange() { if (!fsEl() && $('arena').classList.contains('fs')) { setFsClass(false); const b = $('fsExit'); if (b) b.remove(); } }
+document.addEventListener('fullscreenchange', onFsChange);
+document.addEventListener('webkitfullscreenchange', onFsChange);
+$('fsBtn').onclick = toggleFs;
+
+// ================= INIT =================
+const saved = lsGet('duck_names');
+$('names').value = saved !== null ? saved : DEFAULT_NAMES.join('\n');
+paintLen();
+resize();
+syncRacers(false);
+if ('ResizeObserver' in window) new ResizeObserver(() => resize()).observe(stage); else window.addEventListener('resize', resize);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { labelCacheClear(); if (race.state !== 'racing') drawFrame(performance.now()); });
+initAccess();
+// test hook (harmless): lets QA inspect state
+window.__duck = { race };
+</script>
+</body>
+</html>
