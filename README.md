@@ -8,7 +8,7 @@ commentary ticker, photo finishes, podium + confetti, full screen for projectors
 Paid secret mode: **Undercurrent** (paywall model A, subscription). Lets the person running the race
 secretly choose 1st (and optionally 2nd, 3rd). Nothing changes on screen.
 
-Static site, no build step. Planned URL: https://oferaltman11-spec.github.io/duck-race/
+Static site, no build step. Planned URL: https://mosaicstudioshq.com/duck-race/
 (all internal links are relative, so it also works at a custom domain root).
 
 ## Files
@@ -25,10 +25,10 @@ const LINKS = { intro: 'TODO_STRIPE_INTRO', sub: 'TODO_STRIPE_SUB', lifetime: 'T
 ```
 **LINKS is also duplicated in `pricing/index.html`** (bottom script) — update both.
 While a link starts with `TODO`, clicking it shows a "Checkout opens soon" toast.
-Stripe success URL for all three links: `https://oferaltman11-spec.github.io/duck-race/?session_id={CHECKOUT_SESSION_ID}`.
+Stripe success URL for all three links: `https://mosaicstudioshq.com/duck-race/?session_id={CHECKOUT_SESSION_ID}`.
 The Worker must map site `duck` to these three prices.
 
-Canonical/OG/JSON-LD/sitemap base URL: search-replace `https://oferaltman11-spec.github.io/duck-race`
+Canonical/OG/JSON-LD/sitemap base URL: search-replace `https://mosaicstudioshq.com/duck-race`
 when a custom domain is added. (robots.txt only takes effect at a domain root.)
 
 ## Access flow
